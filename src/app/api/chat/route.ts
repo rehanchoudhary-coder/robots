@@ -72,7 +72,9 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const { messages, budget, robotType } = body;
 
-    const apiKey = process.env.GROQ_API_KEY?.trim();
+    const rawKey = process.env.GROQ_API_KEY || '';
+    // If the key was accidentally pasted multiple times in Vercel (separated by spaces or commas), grab only the first one
+    const apiKey = rawKey.split(/[\s,]+/)[0]?.trim();
 
     if (!apiKey) {
       return NextResponse.json(
