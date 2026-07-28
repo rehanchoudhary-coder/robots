@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 
+export const dynamic = 'force-dynamic';
+
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
 const SYSTEM_PROMPT = `You are RoboArchitect AI — a world-class robotics engineer and component advisor. You help users build robots within their budget. All prices are in Indian Rupees (₹ INR).
@@ -67,11 +69,14 @@ interface ChatMessage {
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, budget, robotType } = await req.json();
+    const body = await req.json();
+    const { messages, budget, robotType } = body;
 
-    if (!process.env.GROQ_API_KEY) {
+    const apiKey = process.env.GROQ_API_KEY?.trim();
+
+    if (!apiKey) {
       return NextResponse.json(
-        { error: 'GROQ_API_KEY is not configured. Please add it to your .env file.' },
+        { error: 'GROQ_API_KEY is not configured in Vercel settings or .env file.' },
         { status: 500 }
       );
     }
@@ -98,7 +103,7 @@ export async function POST(req: NextRequest) {
     const response = await fetch(GROQ_API_URL, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -116,7 +121,7 @@ export async function POST(req: NextRequest) {
       console.error('Groq API error:', response.status, errorData);
       return NextResponse.json(
         {
-          error: `Groq API error: ${response.status} — ${errorData?.error?.message || 'Unknown error'}`,
+          error: `Groq API error (${response.status}): ${errorData?.error?.message || response.statusText || 'Unknown error'}`,
         },
         { status: response.status }
       );
@@ -127,7 +132,7 @@ export async function POST(req: NextRequest) {
 
     if (!assistantMessage) {
       return NextResponse.json(
-        { error: 'No response from AI model' },
+        { error: 'No response returned from AI model' },
         { status: 500 }
       );
     }
@@ -139,8 +144,9 @@ export async function POST(req: NextRequest) {
     });
   } catch (error) {
     console.error('Chat API error:', error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: `Server runtime error: ${errorMessage}` },
       { status: 500 }
     );
   }
