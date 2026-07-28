@@ -17,7 +17,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'esp32-s3',
     name: 'ESP32-S3',
     category: 'brain',
-    price: 15,
+    price: 1250,
     performanceImpact: 'High Connectivity',
     specs: {
       'Clock Speed': '240 MHz',
@@ -33,7 +33,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'arduino-mega',
     name: 'Arduino Mega 2560',
     category: 'brain',
-    price: 25,
+    price: 2100,
     performanceImpact: 'Maximum I/O',
     specs: {
       'Clock Speed': '16 MHz',
@@ -49,7 +49,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'raspberry-pi-4',
     name: 'Raspberry Pi 4B',
     category: 'brain',
-    price: 55,
+    price: 4700,
     performanceImpact: 'Full Linux OS',
     specs: {
       'CPU': 'Quad-core Cortex-A72',
@@ -65,7 +65,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'teensy-41',
     name: 'Teensy 4.1',
     category: 'brain',
-    price: 32,
+    price: 2700,
     performanceImpact: 'Ultra-Fast Processing',
     specs: {
       'Clock Speed': '600 MHz',
@@ -83,7 +83,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'brushless-dc',
     name: 'Brushless DC Motor',
     category: 'motor',
-    price: 45,
+    price: 3800,
     performanceImpact: 'High Torque',
     specs: {
       'Voltage': '12V',
@@ -99,7 +99,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'nema17-stepper',
     name: 'NEMA 17 Stepper',
     category: 'motor',
-    price: 18,
+    price: 1500,
     performanceImpact: 'Precision Movement',
     specs: {
       'Step Angle': '1.8°',
@@ -115,7 +115,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'servo-mg996r',
     name: 'MG996R Servo',
     category: 'motor',
-    price: 8,
+    price: 700,
     performanceImpact: 'Positional Control',
     specs: {
       'Torque': '11 kg·cm',
@@ -131,7 +131,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'dc-gearmotor',
     name: 'DC Gearmotor 12V',
     category: 'motor',
-    price: 12,
+    price: 1000,
     performanceImpact: 'Balanced Drive',
     specs: {
       'RPM': '200',
@@ -149,7 +149,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'lidar-ldl06',
     name: 'LiDAR LDL-06',
     category: 'sensor',
-    price: 120,
+    price: 10000,
     performanceImpact: '360° Vision',
     specs: {
       'Range': '12m',
@@ -165,7 +165,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'imu-mpu6050',
     name: 'MPU-6050 IMU',
     category: 'sensor',
-    price: 5,
+    price: 400,
     performanceImpact: 'Balance & Orientation',
     specs: {
       'Gyroscope': '±2000°/s',
@@ -181,7 +181,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'ultrasonic-hcsr04',
     name: 'HC-SR04 Ultrasonic',
     category: 'sensor',
-    price: 3,
+    price: 250,
     performanceImpact: 'Distance Detection',
     specs: {
       'Range': '2-400cm',
@@ -197,7 +197,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'camera-ov7670',
     name: 'OV7670 Camera',
     category: 'sensor',
-    price: 10,
+    price: 850,
     performanceImpact: 'Machine Vision',
     specs: {
       'Resolution': '640x480',
@@ -213,7 +213,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'depth-camera-d435',
     name: 'Intel RealSense D435',
     category: 'sensor',
-    price: 280,
+    price: 24000,
     performanceImpact: '3D Depth Mapping',
     specs: {
       'Depth Range': '0.2-10m',
@@ -231,7 +231,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'motor-driver-l298n',
     name: 'L298N Motor Driver',
     category: 'controller',
-    price: 7,
+    price: 600,
     performanceImpact: 'Dual H-Bridge',
     specs: {
       'Channels': '2',
@@ -247,7 +247,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'servo-driver-pca9685',
     name: 'PCA9685 16-Ch Servo',
     category: 'controller',
-    price: 10,
+    price: 850,
     performanceImpact: 'Multi-Servo Control',
     specs: {
       'Channels': '16',
@@ -265,7 +265,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'lipo-3s-2200',
     name: 'LiPo 3S 2200mAh',
     category: 'power',
-    price: 22,
+    price: 1900,
     performanceImpact: 'High Energy Density',
     specs: {
       'Voltage': '11.1V',
@@ -281,7 +281,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'buck-converter',
     name: 'Buck Converter 5A',
     category: 'power',
-    price: 6,
+    price: 500,
     performanceImpact: 'Voltage Regulation',
     specs: {
       'Input': '4-38V',
@@ -299,7 +299,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'tracked-chassis',
     name: 'Tracked Tank Chassis',
     category: 'chassis',
-    price: 35,
+    price: 3000,
     performanceImpact: 'All-Terrain',
     specs: {
       'Material': 'Aluminum',
@@ -315,7 +315,7 @@ export const robotComponents: RobotComponent[] = [
     id: 'mecanum-platform',
     name: 'Mecanum Wheel Platform',
     category: 'chassis',
-    price: 85,
+    price: 7200,
     performanceImpact: 'Omnidirectional',
     specs: {
       'Wheels': '4x Mecanum',

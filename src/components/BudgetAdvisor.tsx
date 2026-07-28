@@ -9,7 +9,7 @@ import {
   type RobotComponent,
 } from '@/data/robotics';
 
-const BUDGET_PRESETS = [50, 100, 200, 500];
+const BUDGET_PRESETS = [5000, 10000, 20000, 50000];
 
 function ComponentCard({
   component,
@@ -83,8 +83,8 @@ function ComponentCard({
             </div>
           </div>
           <div className="text-right">
-            <p className="text-white font-black text-xl">${component.price}</p>
-            <p className="text-gray-500 text-xs font-mono">USD</p>
+            <p className="text-white font-black text-xl">₹{component.price.toLocaleString('en-IN')}</p>
+            <p className="text-gray-500 text-xs font-mono">INR</p>
           </div>
         </div>
 
@@ -163,7 +163,7 @@ function ComponentCard({
 }
 
 export default function BudgetAdvisor() {
-  const [budget, setBudget] = useState(200);
+  const [budget, setBudget] = useState(20000);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const bestValue = useMemo(() => getBestValueComponents(budget), [budget]);
@@ -222,19 +222,19 @@ export default function BudgetAdvisor() {
                   Your Budget
                 </label>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-[#4F9C8F] text-sm font-mono">$</span>
+                  <span className="text-[#4F9C8F] text-sm font-mono">₹</span>
                   <input
                     type="number"
                     value={budget}
-                    onChange={(e) => setBudget(Math.max(0, Math.min(1000, Number(e.target.value))))}
-                    className="bg-transparent text-white text-3xl font-black w-24 text-right outline-none focus:text-[#4F9C8F] transition-colors"
+                    onChange={(e) => setBudget(Math.max(0, Math.min(100000, Number(e.target.value))))}
+                    className="bg-transparent text-white text-3xl font-black w-32 text-right outline-none focus:text-[#4F9C8F] transition-colors"
                   />
                 </div>
               </div>
               <input
                 type="range"
-                min="10"
-                max="1000"
+                min="500"
+                max="100000"
                 value={budget}
                 onChange={(e) => setBudget(Number(e.target.value))}
                 className="w-full h-2 bg-[#1a2235] rounded-full appearance-none cursor-pointer
@@ -248,8 +248,8 @@ export default function BudgetAdvisor() {
                 "
               />
               <div className="flex justify-between mt-2">
-                <span className="text-gray-600 text-xs font-mono">$10</span>
-                <span className="text-gray-600 text-xs font-mono">$1,000</span>
+                <span className="text-gray-600 text-xs font-mono">₹500</span>
+                <span className="text-gray-600 text-xs font-mono">₹1,00,000</span>
               </div>
             </div>
 
@@ -267,7 +267,7 @@ export default function BudgetAdvisor() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  ${preset}
+                  ₹{preset.toLocaleString('en-IN')}
                 </motion.button>
               ))}
             </div>
@@ -285,9 +285,9 @@ export default function BudgetAdvisor() {
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-white font-bold text-lg">🎯 Optimal Build</h3>
                   <div className="text-right">
-                    <p className="text-[#4F9C8F] font-black text-xl">${bestValue.totalCost}</p>
+                    <p className="text-[#4F9C8F] font-black text-xl">₹{bestValue.totalCost.toLocaleString('en-IN')}</p>
                     <p className="text-gray-500 text-xs font-mono">
-                      ${bestValue.remaining} remaining
+                      ₹{bestValue.remaining.toLocaleString('en-IN')} remaining
                     </p>
                   </div>
                 </div>
@@ -306,7 +306,7 @@ export default function BudgetAdvisor() {
                         <span className="text-sm">{meta.icon}</span>
                         <div className="min-w-0">
                           <p className="text-white text-xs font-bold truncate">{comp.name}</p>
-                          <p className="text-gray-500 text-xs font-mono">${comp.price}</p>
+                          <p className="text-gray-500 text-xs font-mono">₹{comp.price.toLocaleString('en-IN')}</p>
                         </div>
                       </div>
                     );
@@ -382,7 +382,7 @@ export default function BudgetAdvisor() {
               No components available at this budget
             </p>
             <p className="text-gray-600 text-sm font-mono mt-2">
-              Try increasing your budget above ${Math.min(...robotComponents.map((c) => c.price))}
+              Try increasing your budget above ₹{Math.min(...robotComponents.map((c) => c.price)).toLocaleString('en-IN')}
             </p>
           </motion.div>
         )}

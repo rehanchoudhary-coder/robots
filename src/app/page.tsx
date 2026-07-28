@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 
@@ -13,6 +14,10 @@ const EnvironmentMetrics = dynamic(
 );
 const BudgetAdvisor = dynamic(
   () => import('@/components/BudgetAdvisor'),
+  { ssr: false }
+);
+const RoboChat = dynamic(
+  () => import('@/components/RoboChat'),
   { ssr: false }
 );
 
@@ -37,6 +42,14 @@ const floatingParticles = Array.from({ length: 30 }, (_, i) => ({
 
 /* ── Floating Particles Background ──────────────────────────────────────────── */
 function FloatingParticles() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return null;
+
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       {floatingParticles.map((particle) => (
@@ -357,6 +370,9 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
+
+      {/* AI Chatbot */}
+      <RoboChat />
     </main>
   );
 }
