@@ -254,12 +254,12 @@ export default function BudgetAdvisor() {
             </div>
 
             {/* Quick Presets */}
-            <div className="flex gap-3 mb-8">
+            <div className="flex flex-wrap gap-2 md:gap-3 mb-8 justify-center sm:justify-start">
               {BUDGET_PRESETS.map((preset) => (
                 <motion.button
                   key={preset}
                   onClick={() => setBudget(preset)}
-                  className={`px-4 py-2 rounded-xl text-sm font-mono transition-all duration-300 ${
+                  className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-mono transition-all duration-300 ${
                     budget === preset
                       ? 'bg-gradient-to-r from-[#4F9C8F] to-[#D4A574] text-white shadow-lg shadow-[#4F9C8F]/20'
                       : 'bg-[#1a2235] text-gray-400 hover:text-white hover:bg-[#243050]'
@@ -280,33 +280,29 @@ export default function BudgetAdvisor() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                className="bg-[#0A0F1A] rounded-2xl p-6 border border-[#4F9C8F]/10"
+                className="bg-[#0A0F1A] rounded-2xl p-4 sm:p-6 border border-[#4F9C8F]/10"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-white font-bold text-lg">🎯 Optimal Build</h3>
+                  <h3 className="text-white font-bold text-base sm:text-lg">🎯 Optimal Build</h3>
                   <div className="text-right">
-                    <p className="text-[#4F9C8F] font-black text-xl">₹{bestValue.totalCost.toLocaleString('en-IN')}</p>
-                    <p className="text-gray-500 text-xs font-mono">
+                    <p className="text-[#4F9C8F] font-black text-lg sm:text-xl">₹{bestValue.totalCost.toLocaleString('en-IN')}</p>
+                    <p className="text-gray-500 text-[10px] sm:text-xs font-mono">
                       ₹{bestValue.remaining.toLocaleString('en-IN')} remaining
                     </p>
                   </div>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                   {bestValue.components.map((comp) => {
                     const meta = categoryMeta[comp.category];
                     return (
                       <div
                         key={comp.id}
-                        className="flex items-center gap-2 px-3 py-2 rounded-lg"
-                        style={{
-                          background: `${meta.color}08`,
-                          border: `1px solid ${meta.color}15`,
-                        }}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#111827]/80 border border-white/5"
                       >
-                        <span className="text-sm">{meta.icon}</span>
-                        <div className="min-w-0">
-                          <p className="text-white text-xs font-bold truncate">{comp.name}</p>
-                          <p className="text-gray-500 text-xs font-mono">₹{comp.price.toLocaleString('en-IN')}</p>
+                        <span className="text-xl">{meta ? meta.icon : '🔧'}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-white font-bold text-xs truncate">{comp.name}</p>
+                          <p className="text-[#D4A574] text-[11px] font-mono">₹{comp.price.toLocaleString('en-IN')}</p>
                         </div>
                       </div>
                     );
@@ -323,7 +319,7 @@ export default function BudgetAdvisor() {
         </motion.div>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12 px-2">
           {categories.map((cat) => {
             const meta = cat === 'all' ? null : categoryMeta[cat as keyof typeof categoryMeta];
             const isActive = selectedCategory === cat;
@@ -331,7 +327,7 @@ export default function BudgetAdvisor() {
               <motion.button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-mono uppercase tracking-wider transition-all duration-300 ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-mono uppercase tracking-wider transition-all duration-300 ${
                   isActive
                     ? 'text-white shadow-lg'
                     : 'bg-[#0D1321] border border-white/5 text-gray-500 hover:text-white hover:border-white/10'
@@ -358,7 +354,7 @@ export default function BudgetAdvisor() {
         </div>
 
         {/* Components Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {affordableComponents.map((component, index) => (
               <ComponentCard

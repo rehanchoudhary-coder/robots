@@ -83,25 +83,54 @@ function FloatingParticles() {
 
 /* ── Navbar ─────────────────────────────────────────────────────────────────── */
 function Navbar() {
+  const [deviceMode, setDeviceMode] = useState<'PC' | 'Mobile'>('PC');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const checkDevice = () => {
+      const isMobileDevice = window.innerWidth < 768 || ('ontouchstart' in window && window.innerWidth < 1024);
+      setDeviceMode(isMobileDevice ? 'Mobile' : 'PC');
+    };
+    checkDevice();
+    window.addEventListener('resize', checkDevice);
+    return () => window.removeEventListener('resize', checkDevice);
+  }, []);
+
   return (
     <motion.nav
-      className="fixed top-0 left-0 right-0 z-50 px-6 py-4"
+      className="fixed top-0 left-0 right-0 z-50 px-4 md:px-6 py-3 md:py-4 bg-[#0A0F1A]/70 backdrop-blur-xl border-b border-white/5"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, delay: 0.5 }}
+      transition={{ duration: 0.8, delay: 0.2 }}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] flex items-center justify-center text-white font-black text-sm shadow-lg shadow-[#4F9C8F]/20">
+        <div className="flex items-center gap-2 md:gap-3">
+          <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] flex items-center justify-center text-white font-black text-xs md:text-sm shadow-lg shadow-[#4F9C8F]/20">
             RS
           </div>
           <div>
-            <h1 className="text-white font-bold text-sm tracking-wider">ROBO<span className="text-[#4F9C8F]">SIM</span></h1>
-            <p className="text-gray-500 text-[10px] font-mono tracking-[0.2em]">ARCHITECT v2.0</p>
+            <div className="flex items-center gap-2">
+              <h1 className="text-white font-bold text-xs md:text-sm tracking-wider">ROBO<span className="text-[#4F9C8F]">SIM</span></h1>
+              {mounted && (
+                <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#1a2235] border border-white/10 text-[10px] font-mono text-[#4F9C8F]">
+                  <span>{deviceMode === 'Mobile' ? '📱 Mobile Mode' : '💻 PC Mode'}</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <p className="text-gray-500 text-[9px] md:text-[10px] font-mono tracking-[0.15em] md:tracking-[0.2em]">ARCHITECT v2.0</p>
+              {mounted && (
+                <span className="sm:hidden text-[9px] font-mono text-[#4F9C8F] bg-white/5 px-1.5 py-0.2 rounded border border-white/10">
+                  {deviceMode === 'Mobile' ? '📱 Mobile UI' : '💻 PC UI'}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-8">
           {[
             { label: 'Simulator', href: '#hero' },
             { label: 'Environments', href: '#environment-metrics' },
@@ -119,7 +148,7 @@ function Navbar() {
 
         <motion.a
           href="#budget-advisor"
-          className="px-5 py-2.5 rounded-xl text-sm font-mono font-bold tracking-wider bg-gradient-to-r from-[#4F9C8F]/20 to-[#D4A574]/20 text-[#4F9C8F] border border-[#4F9C8F]/20 hover:border-[#4F9C8F]/50 transition-all duration-300"
+          className="px-3 py-2 md:px-5 md:py-2.5 rounded-xl text-xs md:text-sm font-mono font-bold tracking-wider bg-gradient-to-r from-[#4F9C8F]/20 to-[#D4A574]/20 text-[#4F9C8F] border border-[#4F9C8F]/20 hover:border-[#4F9C8F]/50 transition-all duration-300"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >

@@ -106,6 +106,7 @@ function MessageBubble({ message, index }: { message: Message; index: number }) 
 /* ── Main Chatbot Component ───────────────────────────────────────────────── */
 export default function RoboChat() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -116,6 +117,15 @@ export default function RoboChat() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || ('ontouchstart' in window && window.innerWidth < 1024));
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   const scrollToBottom = useCallback(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -125,10 +135,10 @@ export default function RoboChat() {
   }, [messages, isLoading, scrollToBottom]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
+    if (isOpen && !isMobile && inputRef.current) {
       inputRef.current.focus();
     }
-  }, [isOpen]);
+  }, [isOpen, isMobile]);
 
   const sendMessage = async (content: string) => {
     if (!content.trim() || isLoading) return;
@@ -199,73 +209,81 @@ export default function RoboChat() {
 
   return (
     <>
-      {/* ── Floating Toggle Button ──────────────────────────────────────── */}
-      <motion.button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-[9998] w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] text-white shadow-2xl shadow-[#4F9C8F]/30 flex items-center justify-center group"
-        whileHover={{ scale: 1.1, boxShadow: '0 0 40px rgba(79, 156, 143, 0.5)' }}
-        whileTap={{ scale: 0.9 }}
-        animate={isOpen ? { rotate: 0 } : { rotate: 0 }}
-      >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.svg
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
-            >
-              <path d="M18 6L6 18M6 6l12 12" />
-            </motion.svg>
-          ) : (
-            <motion.div
-              key="open"
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              exit={{ scale: 0 }}
-              transition={{ duration: 0.2 }}
-              className="relative"
-            >
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1-4.93-1.298L2 22l1.298-5.07A10 10 0 0 1 12 2z" />
-                <circle cx="8" cy="12" r="1" fill="currentColor" />
-                <circle cx="12" cy="12" r="1" fill="currentColor" />
-                <circle cx="16" cy="12" r="1" fill="currentColor" />
-              </svg>
-              {/* Pulse ring */}
+      {/* ── Floating Toggle Button (Hidden when full-screen open on mobile) ──── */}
+      {(!isOpen || !isMobile) && (
+        <motion.button
+          onClick={() => setIsOpen(!isOpen)}
+          className={`fixed z-[9998] rounded-2xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] text-white shadow-2xl shadow-[#4F9C8F]/30 flex items-center justify-center group ${
+            isMobile ? 'bottom-4 right-4 w-14 h-14' : 'bottom-6 right-6 w-16 h-16'
+          }`}
+          whileHover={{ scale: 1.1, boxShadow: '0 0 40px rgba(79, 156, 143, 0.5)' }}
+          whileTap={{ scale: 0.9 }}
+          animate={isOpen ? { rotate: 0 } : { rotate: 0 }}
+        >
+          <AnimatePresence mode="wait">
+            {isOpen ? (
+              <motion.svg
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"
+              >
+                <path d="M18 6L6 18M6 6l12 12" />
+              </motion.svg>
+            ) : (
               <motion.div
-                className="absolute -inset-2 rounded-2xl border-2 border-[#4F9C8F]/40"
-                animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.button>
+                key="open"
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                exit={{ scale: 0 }}
+                transition={{ duration: 0.2 }}
+                className="relative flex items-center justify-center"
+              >
+                <svg width={isMobile ? "24" : "28"} height={isMobile ? "24" : "28"} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10a10 10 0 0 1-4.93-1.298L2 22l1.298-5.07A10 10 0 0 1 12 2z" />
+                  <circle cx="8" cy="12" r="1" fill="currentColor" />
+                  <circle cx="12" cy="12" r="1" fill="currentColor" />
+                  <circle cx="16" cy="12" r="1" fill="currentColor" />
+                </svg>
+                {/* Pulse ring */}
+                <motion.div
+                  className="absolute -inset-2 rounded-2xl border-2 border-[#4F9C8F]/40"
+                  animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.button>
+      )}
 
-      {/* ── Chat Panel ──────────────────────────────────────────────────── */}
+      {/* ── Chat Panel (Mobile Bottom Sheet vs Desktop Floating Bubble) ──────── */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            initial={{ opacity: 0, y: isMobile ? 100 : 30, scale: isMobile ? 1 : 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 30, scale: 0.9 }}
+            exit={{ opacity: 0, y: isMobile ? 100 : 30, scale: isMobile ? 1 : 0.9 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed bottom-28 right-6 z-[9998] w-[420px] max-w-[calc(100vw-2rem)] h-[650px] max-h-[calc(100vh-10rem)] rounded-3xl overflow-hidden flex flex-col"
+            className={
+              isMobile
+                ? 'fixed inset-x-0 bottom-0 top-12 z-[9999] w-full h-[calc(100vh-3rem)] rounded-t-3xl overflow-hidden flex flex-col'
+                : 'fixed bottom-28 right-6 z-[9998] w-[420px] max-w-[calc(100vw-2rem)] h-[650px] max-h-[calc(100vh-10rem)] rounded-3xl overflow-hidden flex flex-col'
+            }
             style={{
               background: 'linear-gradient(145deg, #0A0F1A 0%, #0D1321 50%, #0A0F1A 100%)',
-              border: '1px solid rgba(79, 156, 143, 0.15)',
-              boxShadow: '0 25px 80px rgba(0,0,0,0.6), 0 0 40px rgba(79, 156, 143, 0.08)',
+              border: isMobile ? '1px solid rgba(79, 156, 143, 0.25)' : '1px solid rgba(79, 156, 143, 0.15)',
+              boxShadow: '0 25px 80px rgba(0,0,0,0.8), 0 0 40px rgba(79, 156, 143, 0.12)',
             }}
           >
             {/* ── Header ─────────────────────────────────────────────────── */}
-            <div className="relative flex items-center justify-between px-5 py-4 border-b border-white/5">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#4F9C8F]/5 to-[#D4A574]/5" />
-              <div className="relative flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] flex items-center justify-center text-white font-black text-sm shadow-lg shadow-[#4F9C8F]/20">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <div className="relative flex items-center justify-between px-4 md:px-5 py-3 md:py-4 border-b border-white/5 bg-[#0D1321]/90">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#4F9C8F]/10 to-[#D4A574]/10 pointer-events-none" />
+              <div className="relative flex items-center gap-2.5 md:gap-3">
+                <div className="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-[#4F9C8F] to-[#D4A574] flex items-center justify-center text-white font-black text-sm shadow-lg shadow-[#4F9C8F]/20">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M12 8V4H8" />
                     <rect x="4" y="8" width="16" height="12" rx="2" />
                     <path d="M2 14h2M20 14h2" />
@@ -275,18 +293,24 @@ export default function RoboChat() {
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-sm tracking-wide">RoboArchitect AI</h3>
+                  <h3 className="text-white font-bold text-xs md:text-sm tracking-wide flex items-center gap-1.5">
+                    RoboArchitect AI
+                    <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-[9px] text-[#4F9C8F] font-mono font-normal">
+                      {isMobile ? '📱 Mobile' : '💻 PC'}
+                    </span>
+                  </h3>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <p className="text-gray-500 text-[10px] font-mono tracking-wider">LLAMA 3.3 70B • GROQ</p>
+                    <p className="text-gray-400 text-[9px] md:text-[10px] font-mono tracking-wider">LLAMA 3.3 70B • GROQ</p>
                   </div>
                 </div>
               </div>
+
               <div className="relative flex items-center gap-2">
                 {messages.length > 0 && (
                   <motion.button
                     onClick={clearChat}
-                    className="p-2 rounded-lg hover:bg-white/5 text-gray-500 hover:text-[#EF4444] transition-colors"
+                    className="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-[#EF4444] transition-colors"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
                     title="Clear chat"
@@ -297,66 +321,75 @@ export default function RoboChat() {
                     </svg>
                   </motion.button>
                 )}
+                {/* On mobile, provide an explicit close button in the header */}
+                {isMobile && (
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    className="px-2.5 py-1 rounded-lg bg-white/10 text-white text-xs font-mono hover:bg-white/20 transition-colors flex items-center gap-1"
+                  >
+                    ✕ Close
+                  </button>
+                )}
               </div>
             </div>
 
             {/* ── Budget Config Bar ──────────────────────────────────────── */}
-            <div className="px-5 py-3 border-b border-white/5 bg-[#0A0F1A]/80">
+            <div className="px-4 md:px-5 py-2.5 md:py-3 border-b border-white/5 bg-[#0A0F1A]/90">
               <div className="flex gap-2">
                 <div className="flex-1 relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#4F9C8F] text-xs font-mono">₹</span>
                   <input
                     type="number"
-                    placeholder="Budget"
+                    placeholder="Budget (INR)"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full bg-[#1a2235] border border-white/5 rounded-xl pl-7 pr-3 py-2 text-white text-sm font-mono placeholder:text-gray-600 outline-none focus:border-[#4F9C8F]/30 transition-colors"
+                    className="w-full bg-[#1a2235] border border-white/5 rounded-xl pl-7 pr-2 py-1.5 md:py-2 text-white text-xs md:text-sm font-mono placeholder:text-gray-500 outline-none focus:border-[#4F9C8F]/30 transition-colors"
                   />
                 </div>
                 <div className="flex-1">
                   <input
                     type="text"
-                    placeholder="Robot type (optional)"
+                    placeholder="Robot type..."
                     value={robotType}
                     onChange={(e) => setRobotType(e.target.value)}
-                    className="w-full bg-[#1a2235] border border-white/5 rounded-xl px-3 py-2 text-white text-sm font-mono placeholder:text-gray-600 outline-none focus:border-[#D4A574]/30 transition-colors"
+                    className="w-full bg-[#1a2235] border border-white/5 rounded-xl px-3 py-1.5 md:py-2 text-white text-xs md:text-sm font-mono placeholder:text-gray-500 outline-none focus:border-[#D4A574]/30 transition-colors"
                   />
                 </div>
               </div>
             </div>
 
             {/* ── Messages Area ──────────────────────────────────────────── */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 scrollbar-thin">
+            <div className="flex-1 overflow-y-auto px-4 md:px-5 py-3 md:py-4 space-y-4 scrollbar-thin">
               {!hasStarted ? (
                 /* Welcome State */
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex flex-col items-center justify-center h-full text-center px-4"
+                  className="flex flex-col items-center justify-center h-full text-center px-2 md:px-4 my-auto py-4"
                 >
                   <motion.div
-                    className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#4F9C8F]/20 to-[#D4A574]/20 border border-[#4F9C8F]/10 flex items-center justify-center mb-6"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-gradient-to-br from-[#4F9C8F]/20 to-[#D4A574]/20 border border-[#4F9C8F]/10 flex items-center justify-center mb-4 md:mb-6"
                     animate={{ y: [0, -8, 0] }}
                     transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
                   >
-                    <span className="text-4xl">🤖</span>
+                    <span className="text-3xl md:text-4xl">🤖</span>
                   </motion.div>
-                  <h3 className="text-white font-bold text-lg mb-2">
+                  <h3 className="text-white font-bold text-base md:text-lg mb-1 md:mb-2">
                     RoboArchitect <span className="text-[#4F9C8F]">AI</span>
                   </h3>
-                  <p className="text-gray-500 text-sm mb-6 max-w-[280px] leading-relaxed">
-                    Tell me your budget and what kind of robot you want to build. I&apos;ll recommend the perfect components and tools.
+                  <p className="text-gray-400 text-xs md:text-sm mb-5 max-w-[300px] leading-relaxed">
+                    Tell me your budget and what kind of robot you want to build. I&apos;ll recommend the optimal Indian component stack.
                   </p>
 
-                  {/* Quick Prompts */}
-                  <div className="grid grid-cols-2 gap-2 w-full">
+                  {/* Quick Prompts - Optimized grid for mobile screens */}
+                  <div className={`grid ${isMobile ? 'grid-cols-1 gap-2' : 'grid-cols-2 gap-2'} w-full max-w-[340px]`}>
                     {QUICK_PROMPTS.map((qp) => (
                       <motion.button
                         key={qp.label}
                         onClick={() => {
                           sendMessage(qp.prompt);
                         }}
-                        className="text-left px-3 py-2.5 rounded-xl bg-[#1a2235]/80 border border-white/5 hover:border-[#4F9C8F]/20 text-gray-400 hover:text-white text-xs transition-all duration-300"
+                        className="text-left px-3.5 py-2.5 rounded-xl bg-[#1a2235]/90 border border-white/10 hover:border-[#4F9C8F]/30 text-gray-300 hover:text-white text-xs font-mono transition-all duration-300 shadow-sm"
                         whileHover={{ scale: 1.02, y: -2 }}
                         whileTap={{ scale: 0.98 }}
                       >
@@ -393,7 +426,7 @@ export default function RoboChat() {
             </div>
 
             {/* ── Input Area ─────────────────────────────────────────────── */}
-            <div className="px-4 py-3 border-t border-white/5 bg-[#0A0F1A]/80">
+            <div className="px-3 md:px-4 py-2.5 md:py-3 border-t border-white/10 bg-[#0A0F1A]/95">
               <div className="flex items-end gap-2">
                 <div className="flex-1 relative">
                   <textarea
@@ -403,7 +436,7 @@ export default function RoboChat() {
                     onKeyDown={handleKeyDown}
                     placeholder="Ask about components, tools, or builds..."
                     rows={1}
-                    className="w-full bg-[#1a2235] border border-white/5 rounded-2xl px-4 py-3 pr-12 text-white text-sm placeholder:text-gray-600 outline-none focus:border-[#4F9C8F]/30 transition-colors resize-none"
+                    className="w-full bg-[#1a2235] border border-white/10 rounded-2xl px-3.5 md:px-4 py-2.5 md:py-3 text-white text-xs md:text-sm placeholder:text-gray-500 outline-none focus:border-[#4F9C8F]/40 transition-colors resize-none"
                     style={{ maxHeight: '120px' }}
                     onInput={(e) => {
                       const target = e.target as HTMLTextAreaElement;
@@ -416,7 +449,7 @@ export default function RoboChat() {
                 <motion.button
                   onClick={() => sendMessage(input)}
                   disabled={!input.trim() || isLoading}
-                  className="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-r from-[#4F9C8F] to-[#D4A574] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-[#4F9C8F]/20"
+                  className="flex-shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-xl bg-gradient-to-r from-[#4F9C8F] to-[#D4A574] text-white flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-[#4F9C8F]/20"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.9 }}
                 >
@@ -425,9 +458,11 @@ export default function RoboChat() {
                   </svg>
                 </motion.button>
               </div>
-              <p className="text-gray-600 text-[10px] font-mono text-center mt-2 tracking-wider">
-                Powered by Groq • Llama 3.3 70B
-              </p>
+              <div className="flex items-center justify-center gap-2 mt-2">
+                <p className="text-gray-500 text-[9px] md:text-[10px] font-mono tracking-wider">
+                  Powered by Groq • Llama 3.3 70B
+                </p>
+              </div>
             </div>
           </motion.div>
         )}
