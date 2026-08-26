@@ -134,8 +134,6 @@ export async function POST(req: NextRequest) {
       recommendedComponentIds: parsedResponse.recommendedComponentIds || [],
       model: data.model,
       usage: data.usage,
-    });     model: data.model,
-      usage: data.usage,
     });
   } catch (error) {
     console.error('Chat API error:', error);
