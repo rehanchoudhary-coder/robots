@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   robotComponents,
@@ -167,15 +167,53 @@ export default function BudgetAdvisor() {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const bestValue = useMemo(() => getBestValueComponents(budget), [budget]);
-  const bestValueIds = useMemo(
-    () => new Set(bestValue.components.map((c) => c.id)),
-    [bestValue]
+  const [llmRecommendedIds, setLlmRecommendedIds] = useState<Set<string> | null>(null);
+
+  useEffect(() => {
+    const handleLlmUpdate = (e: Event) => {
+      const customEvent = e as CustomEvent<{ componentIds: string[] }>;
+      if (customEvent.detail?.componentIds) {
+        setLlmRecommendedIds(new Set(customEvent.detail.componentIds));
+      }
+    };
+    window.addEventListener('llm-components-updated', handleLlmUpdate);
+    return () => window.removeEventListener('llm-components-updated', handleLlmUpdate);
+  }, []);
+
+  const activeBuild = useMemo(() => {
+    if (llmRecommendedIds && llmRecommendedIds.size > 0) {
+      const selected = robotComponents.filter(c => llmRecommendedIds.has(c.id));
+      const totalCost = selected.reduce((sum, c) => sum + c.price, 0);
+      return {
+        components: selected,
+        totalCost,
+        remaining: budget - totalCost,
+        isLlmDriven: true
+      };
+    }
+    return { ...bestValue, isLlmDriven: false };
+  }, [bestValue, llmRecommendedIds, budget]);
+
+  const activeBuildIds = useMemo(
+    () => new Set(activeBuild.components.map((c) => c.id)),
+    [activeBuild]
   );
 
   const filteredComponents = useMemo(() => {
     if (selectedCategory === 'all') return robotComponents;
     return robotComponents.filter((c) => c.category === selectedCategory);
   }, [selectedCategory]);
+
+  const handleSendToSimulation = () => {
+    window.dispatchEvent(
+      new CustomEvent('simulate-build', {
+        detail: { build: activeBuild },
+      })
+    );
+    
+    // Scroll to the environment metrics section
+    document.getElementById('environment-metrics')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   const affordableComponents = useMemo(
     () => filteredComponents.filter((c) => c.price <= budget),
@@ -283,16 +321,18 @@ export default function BudgetAdvisor() {
                 className="bg-[#0A0F1A] rounded-2xl p-4 sm:p-6 border border-[#4F9C8F]/10"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-white font-bold text-base sm:text-lg">🎯 Optimal Build</h3>
+                  <h3 className="text-white font-bold text-base sm:text-lg">
+                    {activeBuild.isLlmDriven ? '🧠 AI Recommended Build' : '🎯 Optimal Build'}
+                  </h3>
                   <div className="text-right">
-                    <p className="text-[#4F9C8F] font-black text-lg sm:text-xl">₹{bestValue.totalCost.toLocaleString('en-IN')}</p>
+                    <p className="text-[#4F9C8F] font-black text-lg sm:text-xl">₹{activeBuild.totalCost.toLocaleString('en-IN')}</p>
                     <p className="text-gray-500 text-[10px] sm:text-xs font-mono">
-                      ₹{bestValue.remaining.toLocaleString('en-IN')} remaining
+                      ₹{activeBuild.remaining.toLocaleString('en-IN')} remaining
                     </p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                  {bestValue.components.map((comp) => {
+                  {activeBuild.components.map((comp) => {
                     const meta = categoryMeta[comp.category];
                     return (
                       <div
@@ -308,11 +348,27 @@ export default function BudgetAdvisor() {
                     );
                   })}
                 </div>
-                {bestValue.components.length === 0 && (
+                {activeBuild.components.length === 0 && (
                   <p className="text-gray-500 text-sm text-center py-4 font-mono">
                     Budget too low for any components
                   </p>
                 )}
+                {activeBuild.isLlmDriven && (
+                  <button 
+                    onClick={() => setLlmRecommendedIds(null)}
+                    className="mt-4 w-full py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs font-mono transition-colors"
+                  >
+                    Clear AI Recommendations & Reset to Optimal
+                  </button>
+                )}
+
+                <button
+                  onClick={handleSendToSimulation}
+                  disabled={activeBuild.components.length === 0}
+                  className="mt-4 w-full py-3 bg-gradient-to-r from-[#4F9C8F] to-[#D4A574] hover:shadow-[0_0_20px_rgba(79,156,143,0.4)] text-white rounded-xl text-sm font-bold tracking-wider transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed uppercase"
+                >
+                  🚀 Send to Webots Simulator
+                </button>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -361,7 +417,7 @@ export default function BudgetAdvisor() {
                 key={component.id}
                 component={component}
                 index={index}
-                isSelected={bestValueIds.has(component.id)}
+                isSelected={activeBuildIds.has(component.id)}
               />
             ))}
           </AnimatePresence>

@@ -7,60 +7,49 @@ const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const SYSTEM_PROMPT = `You are RoboArchitect AI — a world-class robotics engineer and component advisor. You help users build robots within their budget. All prices are in Indian Rupees (₹ INR).
 
 You have access to this component catalog:
-
 BRAINS (Microcontrollers):
-- ESP32-S3: ₹1,250 | 240MHz, WiFi+BLE, 45 GPIO | Rating: 4/5 | Best for IoT robots
-- Arduino Mega 2560: ₹2,100 | 16MHz, 54 digital + 16 analog pins | Rating: 3.5/5 | Max I/O prototyping
-- Raspberry Pi 4B: ₹4,700 | Quad-core A72, 4GB RAM, Linux | Rating: 5/5 | AI/CV robots, runs ROS
-- Teensy 4.1: ₹2,700 | 600MHz ARM, 1MB RAM | Rating: 4.5/5 | Real-time sensor fusion
-
+- esp32-s3 (₹1,250)
+- arduino-mega (₹2,100)
+- raspberry-pi-4 (₹4,700)
+- teensy-41 (₹2,700)
+- rpi-pico-w (₹650)
 MOTORS:
-- Brushless DC Motor: ₹3,800 | 12V, 10000RPM, 0.5Nm, 90% eff | Rating: 4.5/5
-- NEMA 17 Stepper: ₹1,500 | 1.8° step, 0.44Nm | Rating: 4/5 | Precision CNC/arms
-- MG996R Servo: ₹700 | 11kg·cm, metal gear | Rating: 3.5/5 | Grippers/pan-tilt
-- DC Gearmotor 12V: ₹1,000 | 200RPM, 1.5kg·cm | Rating: 3/5 | Wheeled robots
-
+- brushless-dc (₹3,800)
+- nema17-stepper (₹1,500)
+- servo-mg996r (₹700)
+- dc-gearmotor (₹1,000)
 SENSORS:
-- LiDAR LDL-06: ₹10,000 | 360°, 12m range, SLAM | Rating: 5/5
-- MPU-6050 IMU: ₹400 | 6-axis gyro+accel | Rating: 4/5 | Balance/orientation
-- HC-SR04 Ultrasonic: ₹250 | 2-400cm range | Rating: 3/5 | Obstacle avoidance
-- OV7670 Camera: ₹850 | 640x480, 30fps | Rating: 3.5/5 | Basic CV
-- Intel RealSense D435: ₹24,000 | 3D depth, 1280x720, 90fps | Rating: 5/5
-
-CONTROLLERS:
-- L298N Motor Driver: ₹600 | Dual H-bridge, 2A/ch | Rating: 3.5/5
-- PCA9685 16-Ch Servo: ₹850 | I2C, 12-bit PWM | Rating: 4.5/5
-
+- lidar-ldl06 (₹10,000)
+- imu-mpu6050 (₹400)
+- ultrasonic-hcsr04 (₹250)
+- camera-ov7670 (₹850)
+- depth-camera-d435 (₹24,000)
+- gps-neo6m (₹900)
+- ir-sensor-tcrt5000 (₹150)
+CONTROLLERS / ELECTRONICS:
+- motor-driver-l298n (₹600)
+- servo-driver-pca9685 (₹850)
+- relay-module-4ch (₹450)
+- buzzer-led-pack (₹200)
 POWER:
-- LiPo 3S 2200mAh: ₹1,900 | 11.1V, 25C discharge | Rating: 4/5
-- Buck Converter 5A: ₹500 | 4-38V in, 96% eff | Rating: 4/5
-
+- lipo-3s-2200 (₹1,900)
+- buck-converter (₹350)
+- bms-module-3s (₹400)
 CHASSIS:
-- Tracked Tank Chassis: ₹3,000 | Aluminum, all-terrain, 3kg load | Rating: 4/5
-- Mecanum Wheel Platform: ₹7,200 | Omnidirectional, 10kg load | Rating: 5/5
-
-TOOLS YOU MAY RECOMMEND:
-- Soldering Iron (Hakko FX-888D or TS100): Essential for PCB work
-- Multimeter: Voltage/current debugging
-- 3D Printer (Ender 3 V3): Custom brackets and mounts
-- Wire Strippers, Heat Shrink Tubing
-- Breadboard + Jumper Wires: Prototyping
-- Oscilloscope (if budget allows): Signal debugging
-- Hot Glue Gun: Quick mounting
-- Allen Key Set, Screwdriver Set
-- LiPo Charger + Fire-safe bag
+- tracked-chassis (₹3,000)
+- mecanum-platform (₹7,200)
+- robot-arm-6dof (₹5,500)
 
 RULES:
-1. Always stay within the user's stated budget. All amounts are in Indian Rupees (₹ INR).
-2. Justify every component choice — explain WHY it beats the alternatives at this price point.
-3. Warn about compatibility (voltage levels, current draw, communication protocols).
-4. Suggest essential tools for assembly.
-5. If the budget is very low, prioritize the most critical components and suggest a phased build approach.
-6. Format responses clearly with sections and use emojis sparingly for readability.
-7. When comparing components, mention the trade-offs explicitly.
-8. Always include a total cost breakdown at the end in ₹ INR.
-9. If the user asks something unrelated to robotics, politely redirect them.
-10. Be enthusiastic and encouraging — building robots is exciting!`;
+1. Always stay within the user's stated budget.
+2. IMPORTANT: You must return a valid JSON object. Do not return markdown, just raw JSON.
+3. The JSON object MUST have the following structure:
+{
+  "message": "Your formatted HTML response explaining the build and choices.",
+  "recommendedComponentIds": ["array", "of", "component", "ids"]
+}
+4. Ensure the total price of recommendedComponentIds is within budget.
+5. Make your explanation engaging and use basic HTML tags for formatting (like <b>, <i>, <br/>, <ul>, <li>).`;
 
 interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -73,23 +62,17 @@ export async function POST(req: NextRequest) {
     const { messages, budget, robotType } = body;
 
     const rawKey = process.env.GROQ_API_KEY || '';
-    // If the key was accidentally pasted multiple times in Vercel (separated by spaces or commas), grab only the first one
     const apiKey = rawKey.split(/[\s,]+/)[0]?.trim();
 
     if (!apiKey) {
-      return NextResponse.json(
-        { error: 'GROQ_API_KEY is not configured in Vercel settings or .env file.' },
-        { status: 500 }
-      );
+      return NextResponse.json({ error: 'GROQ_API_KEY is not configured.' }, { status: 500 });
     }
 
-    // Build the conversation with system context
     const systemMessage: ChatMessage = {
       role: 'system',
       content: SYSTEM_PROMPT,
     };
 
-    // Inject budget context into the first user message if provided
     const enrichedMessages: ChatMessage[] = messages.map(
       (msg: ChatMessage, index: number) => {
         if (index === 0 && msg.role === 'user' && budget) {
@@ -109,39 +92,49 @@ export async function POST(req: NextRequest) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
+        model: 'openai/gpt-oss-120b',
         messages: [systemMessage, ...enrichedMessages],
         temperature: 0.7,
         max_tokens: 2048,
         top_p: 0.9,
         stream: false,
+        response_format: { type: 'json_object' }
       }),
     });
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      console.error('Groq API error:', response.status, errorData);
       return NextResponse.json(
-        {
-          error: `Groq API error (${response.status}): ${errorData?.error?.message || response.statusText || 'Unknown error'}`,
-        },
+        { error: `Groq API error (${response.status}): ${errorData?.error?.message || 'Unknown error'}` },
         { status: response.status }
       );
     }
 
     const data = await response.json();
-    const assistantMessage = data.choices?.[0]?.message?.content;
+    const assistantContent = data.choices?.[0]?.message?.content;
 
-    if (!assistantMessage) {
-      return NextResponse.json(
-        { error: 'No response returned from AI model' },
-        { status: 500 }
-      );
+    if (!assistantContent) {
+      return NextResponse.json({ error: 'No response returned from AI model' }, { status: 500 });
+    }
+    
+    // Attempt to parse JSON response
+    let parsedResponse;
+    try {
+      parsedResponse = JSON.parse(assistantContent);
+    } catch (e) {
+      // Fallback if the model didn't return valid JSON
+      parsedResponse = {
+        message: assistantContent,
+        recommendedComponentIds: []
+      };
     }
 
     return NextResponse.json({
-      message: assistantMessage,
+      message: parsedResponse.message,
+      recommendedComponentIds: parsedResponse.recommendedComponentIds || [],
       model: data.model,
+      usage: data.usage,
+    });     model: data.model,
       usage: data.usage,
     });
   } catch (error) {

@@ -20,6 +20,10 @@ const RoboChat = dynamic(
   () => import('@/components/RoboChat'),
   { ssr: false }
 );
+const AnalysisReport = dynamic(
+  () => import('@/components/AnalysisReport'),
+  { ssr: false }
+);
 
 const seededValue = (index: number, salt: number) => {
   const value = Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453;
@@ -396,6 +400,9 @@ export default function Home() {
 
       {/* Budget Advisor / Component Architect */}
       <BudgetAdvisor />
+
+      {/* Webots & ML Analysis Report */}
+      <AnalysisReport />
 
       {/* Footer */}
       <Footer />

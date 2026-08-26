@@ -187,6 +187,14 @@ export default function RoboChat() {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
+
+      if (data.recommendedComponentIds && data.recommendedComponentIds.length > 0) {
+        window.dispatchEvent(
+          new CustomEvent('llm-components-updated', {
+            detail: { componentIds: data.recommendedComponentIds },
+          })
+        );
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong');
     } finally {
@@ -301,7 +309,7 @@ export default function RoboChat() {
                   </h3>
                   <div className="flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <p className="text-gray-400 text-[9px] md:text-[10px] font-mono tracking-wider">LLAMA 3.3 70B • GROQ</p>
+                    <p className="text-gray-400 text-[9px] md:text-[10px] font-mono tracking-wider">GPT OSS 120B • GROQ</p>
                   </div>
                 </div>
               </div>
@@ -460,7 +468,7 @@ export default function RoboChat() {
               </div>
               <div className="flex items-center justify-center gap-2 mt-2">
                 <p className="text-gray-500 text-[9px] md:text-[10px] font-mono tracking-wider">
-                  Powered by Groq • Llama 3.3 70B
+                  Powered by Groq • GPT OSS 120B
                 </p>
               </div>
             </div>
