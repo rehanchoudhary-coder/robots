@@ -1,0 +1,250 @@
+#VRML_SIM R2023b utf8
+
+WorldInfo {
+  info [
+    "AI-Based Smart Robot Simulator - Webots 3D Arena"
+    "Supports modular differential-drive robot with sensors and realistic physics"
+  ]
+  title "Budget Based Smart Robot Arena"
+  basicTimeStep 16
+  coordinateSystem "ENU"
+  gravity [0, 0, -9.81]
+  physics "default"
+}
+Viewpoint {
+  orientation 0.28 0.22 -0.93 2.1
+  position 2.8 -3.2 2.6
+  near 0.05
+  far 100
+  follow "smart_robot"
+  followSmoothness 0.2
+}
+TexturedBackground {
+  texture "stadium"
+  skyColor [
+    0.15 0.2 0.3
+  ]
+}
+TexturedBackgroundLight {
+  luminosity 1.2
+  castShadows TRUE
+}
+DirectionalLight {
+  direction -0.5 0.5 -1
+  intensity 1.5
+  castShadows TRUE
+}
+PointLight {
+  attenuation 0 0 1
+  intensity 2.0
+  location 0 0 3.5
+  castShadows TRUE
+}
+
+# Arena Ground & Enclosure
+Solid {
+  name "arena_ground"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.22 0.28
+        roughness 0.6
+        metalness 0.1
+      }
+      geometry Plane {
+        size 10 10
+      }
+    }
+  ]
+  boundingObject Plane {
+    size 10 10
+  }
+}
+
+# Boundary Walls
+Solid {
+  translation 0 5 0.25
+  name "north_wall"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.35 0.5
+        roughness 0.5
+      }
+      geometry Box {
+        size 10 0.1 0.5
+      }
+    }
+  ]
+  boundingObject Box {
+    size 10 0.1 0.5
+  }
+}
+Solid {
+  translation 0 -5 0.25
+  name "south_wall"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.35 0.5
+        roughness 0.5
+      }
+      geometry Box {
+        size 10 0.1 0.5
+      }
+    }
+  ]
+  boundingObject Box {
+    size 10 0.1 0.5
+  }
+}
+Solid {
+  translation 5 0 0.25
+  name "east_wall"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.35 0.5
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.1 10 0.5
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 10 0.5
+  }
+}
+Solid {
+  translation -5 0 0.25
+  name "west_wall"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.25 0.35 0.5
+        roughness 0.5
+      }
+      geometry Box {
+        size 0.1 10 0.5
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.1 10 0.5
+  }
+}
+
+# Obstacles
+Solid {
+  translation 1.5 1.0 0.3
+  name "obstacle_crate_1"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.85 0.45 0.15
+        roughness 0.7
+      }
+      geometry Box {
+        size 0.6 0.6 0.6
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.6 0.6 0.6
+  }
+}
+Solid {
+  translation -1.2 1.8 0.35
+  name "obstacle_cylinder_1"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.2 0.7 0.85
+        roughness 0.4
+      }
+      geometry Cylinder {
+        height 0.7
+        radius 0.25
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.7
+    radius 0.25
+  }
+}
+Solid {
+  translation 0.8 -1.8 0.25
+  name "obstacle_crate_2"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.9 0.25 0.25
+        roughness 0.6
+      }
+      geometry Box {
+        size 0.5 0.8 0.5
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.5 0.8 0.5
+  }
+}
+Solid {
+  translation -2.0 -1.0 0.3
+  name "obstacle_cylinder_2"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.75 0.15
+        roughness 0.5
+      }
+      geometry Cylinder {
+        height 0.6
+        radius 0.3
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.6
+    radius 0.3
+  }
+}
+
+# Goal Beacon Target
+Solid {
+  translation 3.5 3.5 0.05
+  name "goal_target"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.1 0.85 0.45
+        emissiveColor 0.05 0.4 0.2
+        roughness 0.2
+      }
+      geometry Cylinder {
+        height 0.08
+        radius 0.45
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.08
+    radius 0.45
+  }
+}
+
+# The Configurable Robot Node (Instance of BudgetRobot PROTO)
+BudgetRobot {
+  translation 0 0 0.05
+  rotation 0 0 1 0
+  name "smart_robot"
+  controller "smart_robot_controller"
+  chassisMass 1.25
+  chassisColor 0.04 0.12 0.24
+  wheelColor 0.15 0.5 0.95
+  hasLidar TRUE
+  hasCamera TRUE
+}

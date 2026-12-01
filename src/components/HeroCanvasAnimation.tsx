@@ -249,7 +249,7 @@ export default function HeroCanvasAnimation() {
             ROBOT <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#4F9C8F] to-[#D4A574]">SIMULATOR</span>
           </motion.h1>
           <p className="text-gray-400 text-xs sm:text-base md:text-lg tracking-[0.15em] sm:tracking-[0.3em] font-mono uppercase">
-            {isMobile ? 'Swipe to Simulate • Touch • Build' : 'Scroll to Simulate • Design • Build'}
+            DESIGN. BUILD. SIMULATE. ANALYZE.
           </p>
         </motion.div>
 

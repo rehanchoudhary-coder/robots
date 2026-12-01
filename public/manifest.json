@@ -1,0 +1,16 @@
+{
+  "name": "Robosim",
+  "short_name": "Robosim",
+  "description": "Robosim is an advanced 3D robotics simulation and AI-driven robot design platform powered by Webots.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#d6e6f5",
+  "theme_color": "#06192f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

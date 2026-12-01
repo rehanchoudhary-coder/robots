@@ -1,0 +1,502 @@
+[
+  {
+    "id": "indoor_room",
+    "name": "Indoor Room",
+    "description": "Standard carpeted/tiled room with furniture obstacles, doorways, and ambient lighting.",
+    "type": "indoor",
+    "size_sq_m": 50.0,
+    "obstacle_count": 6,
+    "obstacle_density": "low",
+    "terrain_type": "flat_floor",
+    "lighting": "bright",
+    "temperature_c": 24.0,
+    "navigation_difficulty": 2.0,
+    "required_tasks": [
+      "obstacle_avoidance",
+      "waypoint_navigation",
+      "room_mapping"
+    ],
+    "icon": "\ud83c\udfe0",
+    "color": "#4F9C8F",
+    "predefined_waypoints": [
+      {
+        "id": "wp_start",
+        "name": "Charging Dock",
+        "x": 2,
+        "y": 2,
+        "description": "Wall-mounted power terminal"
+      },
+      {
+        "id": "wp_desk",
+        "name": "Study Desk Zone",
+        "x": 10,
+        "y": 5,
+        "description": "Table leg obstacle zone"
+      },
+      {
+        "id": "wp_door",
+        "name": "Corridor Doorway",
+        "x": 25,
+        "y": 16,
+        "description": "Narrow transit threshold"
+      }
+    ]
+  },
+  {
+    "id": "warehouse",
+    "name": "Logistics Warehouse",
+    "description": "High-density facility with narrow aisles, pallets, moving forklift hazards, and line guides.",
+    "type": "industrial",
+    "size_sq_m": 500.0,
+    "obstacle_count": 18,
+    "obstacle_density": "high",
+    "terrain_type": "concrete",
+    "lighting": "moderate",
+    "temperature_c": 20.0,
+    "navigation_difficulty": 6.0,
+    "required_tasks": [
+      "line_tracking",
+      "narrow_aisle_navigation",
+      "payload_transport"
+    ],
+    "icon": "\ud83c\udfed",
+    "color": "#D4A574",
+    "predefined_waypoints": [
+      {
+        "id": "wp_dock",
+        "name": "Loading Bay A",
+        "x": 2,
+        "y": 2,
+        "description": "Cargo arrival conveyor line"
+      },
+      {
+        "id": "wp_aisle_3",
+        "name": "Aisle 3 High Shelves",
+        "x": 12,
+        "y": 8,
+        "description": "Narrow storage rack corridor"
+      },
+      {
+        "id": "wp_dispatch",
+        "name": "Sorting Hub Outbound",
+        "x": 26,
+        "y": 15,
+        "description": "Final payload staging terminal"
+      }
+    ]
+  },
+  {
+    "id": "outdoor_terrain",
+    "name": "Outdoor Rough Terrain",
+    "description": "Unstructured outdoor ground featuring gravel, steep rocks, mud, and fluctuating sunlight.",
+    "type": "outdoor",
+    "size_sq_m": 1200.0,
+    "obstacle_count": 25,
+    "obstacle_density": "high",
+    "terrain_type": "rocky_gravel",
+    "lighting": "variable",
+    "temperature_c": 32.0,
+    "navigation_difficulty": 8.0,
+    "required_tasks": [
+      "gps_waypoint_following",
+      "rock_scaling",
+      "long_distance_telemetry"
+    ],
+    "icon": "\ud83c\udf04",
+    "color": "#E85D3A",
+    "predefined_waypoints": [
+      {
+        "id": "wp_camp",
+        "name": "Basecamp Outpost",
+        "x": 2,
+        "y": 2,
+        "description": "Rover deployment base"
+      },
+      {
+        "id": "wp_ridge",
+        "name": "Gravel Ridge Crest",
+        "x": 14,
+        "y": 9,
+        "description": "Elevated survey point with steep rocks"
+      },
+      {
+        "id": "wp_beacon",
+        "name": "Telemetry Repeater Beacon",
+        "x": 27,
+        "y": 16,
+        "description": "Remote solar relay mast"
+      }
+    ]
+  },
+  {
+    "id": "obstacle_course",
+    "name": "Robotics Test Track",
+    "description": "Controlled benchmark course with sloped ramps, tight slalom turns, and speed traps.",
+    "type": "benchmark",
+    "size_sq_m": 150.0,
+    "obstacle_count": 12,
+    "obstacle_density": "medium",
+    "terrain_type": "mixed_ramps",
+    "lighting": "controlled",
+    "temperature_c": 22.0,
+    "navigation_difficulty": 5.0,
+    "required_tasks": [
+      "slalom_maneuver",
+      "ramp_climb",
+      "precision_stop"
+    ],
+    "icon": "\ud83c\udfce\ufe0f",
+    "color": "#3B82F6",
+    "predefined_waypoints": [
+      {
+        "id": "wp_start",
+        "name": "Starting Gate",
+        "x": 2,
+        "y": 2,
+        "description": "Course start line"
+      },
+      {
+        "id": "wp_slalom",
+        "name": "Slalom Section Apex",
+        "x": 15,
+        "y": 10,
+        "description": "High-density obstacle cluster"
+      },
+      {
+        "id": "wp_finish",
+        "name": "Finish Pylon",
+        "x": 26,
+        "y": 16,
+        "description": "Precision stop destination zone"
+      }
+    ]
+  },
+  {
+    "id": "agricultural_field",
+    "name": "Agricultural Crop Field",
+    "description": "Rural farm rows with soil rutted paths, high crop foliage, and long-range communication demands.",
+    "type": "agricultural",
+    "size_sq_m": 5000.0,
+    "obstacle_count": 30,
+    "obstacle_density": "medium",
+    "terrain_type": "soft_soil",
+    "lighting": "bright_sun",
+    "temperature_c": 35.0,
+    "navigation_difficulty": 7.0,
+    "required_tasks": [
+      "row_crop_inspection",
+      "soil_sampling",
+      "lora_telemetry"
+    ],
+    "icon": "\ud83c\udf3e",
+    "color": "#10B981",
+    "predefined_waypoints": [
+      {
+        "id": "wp_entry",
+        "name": "Field Main Gate",
+        "x": 2,
+        "y": 2,
+        "description": "Vehicle entry and recharging pad"
+      },
+      {
+        "id": "wp_crop_a",
+        "name": "Crop Row Alpha (Corn)",
+        "x": 8,
+        "y": 6,
+        "description": "Monitored corn crop line with dense foliage"
+      },
+      {
+        "id": "wp_pump",
+        "name": "Irrigation Pump Station",
+        "x": 16,
+        "y": 14,
+        "description": "High-pressure drip irrigation distribution point"
+      },
+      {
+        "id": "wp_silo",
+        "name": "Grain Storage Silo",
+        "x": 26,
+        "y": 16,
+        "description": "Bulk collection container and telemetry relay"
+      },
+      {
+        "id": "wp_nursery",
+        "name": "Seedling Nursery",
+        "x": 6,
+        "y": 15,
+        "description": "Protected seedbed monitoring zone"
+      }
+    ]
+  },
+  {
+    "id": "hospital",
+    "name": "Medical Hospital Corridor",
+    "description": "Sterile, quiet indoor floor with moving medical personnel, IV poles, and automatic doors.",
+    "type": "medical",
+    "size_sq_m": 300.0,
+    "obstacle_count": 14,
+    "obstacle_density": "medium",
+    "terrain_type": "polished_linoleum",
+    "lighting": "bright_fluorescent",
+    "temperature_c": 21.0,
+    "navigation_difficulty": 4.0,
+    "required_tasks": [
+      "silent_medicine_delivery",
+      "person_avoidance",
+      "doorway_pass"
+    ],
+    "icon": "\ud83c\udfe5",
+    "color": "#A78BFA",
+    "predefined_waypoints": [
+      {
+        "id": "wp_reception",
+        "name": "Central Reception / Triage",
+        "x": 2,
+        "y": 2,
+        "description": "Entrance hall and dispatch desk"
+      },
+      {
+        "id": "wp_pharmacy",
+        "name": "Central Pharmacy",
+        "x": 6,
+        "y": 14,
+        "description": "Medicine storage and automated dispenser"
+      },
+      {
+        "id": "wp_nurse_station",
+        "name": "Ward 2 Nurse Station",
+        "x": 12,
+        "y": 6,
+        "description": "Floor monitoring desk with constant personnel movement"
+      },
+      {
+        "id": "wp_icu",
+        "name": "ICU Isolation Bay 4",
+        "x": 22,
+        "y": 10,
+        "description": "High-dependency patient bay requiring silent transit"
+      },
+      {
+        "id": "wp_airlock",
+        "name": "Sanitization Airlock",
+        "x": 26,
+        "y": 16,
+        "description": "Sterilization zone and battery docking station"
+      }
+    ]
+  },
+  {
+    "id": "smart_home",
+    "name": "Smart Home Residence",
+    "description": "Multi-room residential layout with pet hazards, rug transitions, and Wi-Fi IoT integration.",
+    "type": "residential",
+    "size_sq_m": 80.0,
+    "obstacle_count": 8,
+    "obstacle_density": "medium",
+    "terrain_type": "hardwood_rugs",
+    "lighting": "warm_indoor",
+    "temperature_c": 23.0,
+    "navigation_difficulty": 3.0,
+    "required_tasks": [
+      "patrol_surveillance",
+      "docking_charge",
+      "voice_response"
+    ],
+    "icon": "\ud83c\udfe1",
+    "color": "#F59E0B",
+    "predefined_waypoints": [
+      {
+        "id": "wp_living",
+        "name": "Living Room Station",
+        "x": 2,
+        "y": 2,
+        "description": "Base charging area"
+      },
+      {
+        "id": "wp_kitchen",
+        "name": "Kitchen Entrance",
+        "x": 12,
+        "y": 7,
+        "description": "Tiled high-traffic transition"
+      },
+      {
+        "id": "wp_patio",
+        "name": "Patio Glass Door",
+        "x": 24,
+        "y": 14,
+        "description": "Boundary monitoring perimeter"
+      }
+    ]
+  },
+  {
+    "id": "industrial_environment",
+    "name": "Heavy Industrial Workshop",
+    "description": "High-EMF factory with robotic arms, hot metal debris, heavy machinery vibration, and strict safety zones.",
+    "type": "industrial",
+    "size_sq_m": 800.0,
+    "obstacle_count": 22,
+    "obstacle_density": "extreme",
+    "terrain_type": "steel_plate",
+    "lighting": "low_dim",
+    "temperature_c": 38.0,
+    "navigation_difficulty": 9.0,
+    "required_tasks": [
+      "part_pick_place",
+      "safety_perimeter_patrol",
+      "high_temp_monitoring"
+    ],
+    "icon": "\u2699\ufe0f",
+    "color": "#EF4444",
+    "predefined_waypoints": [
+      {
+        "id": "wp_intake",
+        "name": "Assembly Infeed",
+        "x": 2,
+        "y": 2,
+        "description": "Safe robot staging zone"
+      },
+      {
+        "id": "wp_welding",
+        "name": "Robotic Welding Bay",
+        "x": 14,
+        "y": 8,
+        "description": "High-temperature safety perimeter"
+      },
+      {
+        "id": "wp_outflow",
+        "name": "Finished Goods Transfer",
+        "x": 26,
+        "y": 16,
+        "description": "Overhead gantry crane loading dock"
+      }
+    ]
+  },
+  {
+    "id": "custom_custom_warehouse_facility_20",
+    "name": "Custom Warehouse Facility",
+    "description": "User-generated custom environment (high density, 20 obstacles, concrete terrain).",
+    "type": "warehouse",
+    "size_sq_m": 600.0,
+    "obstacle_count": 20,
+    "obstacle_density": "high",
+    "terrain_type": "concrete",
+    "lighting": "low_dim",
+    "temperature_c": 25.0,
+    "navigation_difficulty": 7.5,
+    "required_tasks": [
+      "obstacle_avoidance",
+      "obstacle_avoidance",
+      "waypoint_navigation"
+    ],
+    "icon": "\ud83d\udee0\ufe0f",
+    "color": "#A78BFA",
+    "predefined_waypoints": []
+  },
+  {
+    "id": "custom_hospital_isolation_ward_10",
+    "name": "Hospital Isolation Ward",
+    "description": "User-generated custom environment (low density, 10 obstacles, linoleum terrain).",
+    "type": "custom",
+    "size_sq_m": 120.0,
+    "obstacle_count": 10,
+    "obstacle_density": "low",
+    "terrain_type": "linoleum",
+    "lighting": "moderate",
+    "temperature_c": 22.0,
+    "navigation_difficulty": 5.0,
+    "required_tasks": [
+      "obstacle_avoidance",
+      "obstacle_avoidance",
+      "waypoint_navigation"
+    ],
+    "icon": "\ud83d\udee0\ufe0f",
+    "color": "#A78BFA",
+    "predefined_waypoints": []
+  },
+  {
+    "id": "custom_custom_user_environment_15",
+    "name": "Custom User Environment",
+    "description": "User-generated custom environment (medium density, 15 obstacles, flat_concrete terrain).",
+    "type": "custom",
+    "size_sq_m": 200.0,
+    "obstacle_count": 15,
+    "obstacle_density": "medium",
+    "terrain_type": "flat_concrete",
+    "lighting": "normal",
+    "temperature_c": 25.0,
+    "navigation_difficulty": 5.0,
+    "required_tasks": [
+      "obstacle_avoidance",
+      "obstacle_avoidance",
+      "waypoint_navigation"
+    ],
+    "icon": "\ud83d\udee0\ufe0f",
+    "color": "#A78BFA",
+    "predefined_waypoints": [
+      {
+        "id": "custom_custom_user_environment_15_start",
+        "name": "Default Origin",
+        "x": 2,
+        "y": 2,
+        "description": "Designated environment start coordinate"
+      },
+      {
+        "id": "custom_custom_user_environment_15_mid",
+        "name": "Center Waypoint",
+        "x": 14,
+        "y": 9,
+        "description": "Mid-point navigation checkpoint"
+      },
+      {
+        "id": "custom_custom_user_environment_15_end",
+        "name": "Destination Terminal",
+        "x": 26,
+        "y": 16,
+        "description": "Designated mission destination"
+      }
+    ]
+  },
+  {
+    "id": "custom_custom_environment_15",
+    "name": "Custom Environment",
+    "description": "User-generated custom environment (medium density, 15 obstacles, flat_concrete terrain).",
+    "type": "custom",
+    "size_sq_m": 200.0,
+    "obstacle_count": 15,
+    "obstacle_density": "medium",
+    "terrain_type": "flat_concrete",
+    "lighting": "moderate",
+    "temperature_c": 25.0,
+    "navigation_difficulty": 5.0,
+    "required_tasks": [
+      "obstacle_avoidance",
+      "obstacle_avoidance",
+      "waypoint_navigation"
+    ],
+    "icon": "\ud83d\udee0\ufe0f",
+    "color": "#A78BFA",
+    "predefined_waypoints": [
+      {
+        "id": "custom_custom_environment_15_start",
+        "name": "Default Origin",
+        "x": 2,
+        "y": 2,
+        "description": "Designated environment start coordinate"
+      },
+      {
+        "id": "custom_custom_environment_15_mid",
+        "name": "Center Waypoint",
+        "x": 14,
+        "y": 9,
+        "description": "Mid-point navigation checkpoint"
+      },
+      {
+        "id": "custom_custom_environment_15_end",
+        "name": "Destination Terminal",
+        "x": 26,
+        "y": 16,
+        "description": "Designated mission destination"
+      }
+    ]
+  }
+]

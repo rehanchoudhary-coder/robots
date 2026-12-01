@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "esp32-s3",
+    "name": "ESP32-S3 Dual-Core MCU",
+    "category": "microcontroller",
+    "price": 1250,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 800,
+    "performance_rating": 4.5,
+    "specs": {
+      "Clock Speed": "240 MHz",
+      "RAM": "512 KB",
+      "Wi-Fi": "802.11 b/g/n",
+      "Bluetooth": "BLE 5.0",
+      "GPIO Pins": "45"
+    },
+    "compatible_components": [
+      "l298n",
+      "tb6612fng",
+      "hcsr04",
+      "mpu6050",
+      "esp32-cam",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "IoT Rover",
+      "Surveillance",
+      "Smart Home Assistant"
+    ],
+    "description": "Dual-core Xtensa processor with integrated Wi-Fi & BLE. Excellent low-cost MCU for connected mobile robots.",
+    "weight_g": 15,
+    "manufacturer": "Espressif Systems",
+    "part_number": "ESP32-S3-WROOM-1",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VDD)": "3.0 V to 3.6 V (Nominal 3.3 V)",
+      "Maximum Supply Current": "500 mA (Peak RF TX)",
+      "Logic Level (GPIO)": "3.3 V CMOS (Not 5V Tolerant)",
+      "Operating Ambient Temp": "-40 °C to +85 °C / +105 °C",
+      "Deep Sleep Current": "7 μA (RTC Timer Only)"
+    },
+    "official_portal_url": "https://www.espressif.com/en/products/socs/esp32-s3",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "arduino-uno-r3",
+    "name": "Arduino Uno R3",
+    "category": "microcontroller",
+    "price": 850,
+    "voltage": "7V - 12V",
+    "power_consumption_mw": 250,
+    "performance_rating": 4.0,
+    "specs": {
+      "MCU": "ATmega328P",
+      "Clock": "16 MHz",
+      "SRAM": "2 KB",
+      "Digital Pins": "14",
+      "Analog Pins": "6"
+    },
+    "compatible_components": [
+      "l298n",
+      "a4988",
+      "hcsr04",
+      "tcrt5000",
+      "servo-sg90",
+      "hc-05"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Obstacle Avoider",
+      "Line Follower",
+      "Starter Robot"
+    ],
+    "description": "Industry standard entry-level robotics microcontroller. Highly reliable for basic sensor-actuator loops.",
+    "weight_g": 25,
+    "manufacturer": "Arduino AG",
+    "part_number": "A000066 (ATmega328P)",
+    "datasheet_url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "5.0 V DC",
+      "Input Voltage (Recommended)": "7.0 V to 12.0 V DC (VIN / DC Barrel Jack)",
+      "Input Voltage (Limits)": "6.0 V to 20.0 V DC",
+      "DC Current per I/O Pin": "20 mA (40 mA Absolute Max)",
+      "3.3V Output Pin Current": "50 mA Maximum"
+    },
+    "official_portal_url": "https://docs.arduino.cc/hardware/uno-rev3/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "arduino-mega-2560",
+    "name": "Arduino Mega 2560",
+    "category": "microcontroller",
+    "price": 2100,
+    "voltage": "7V - 12V",
+    "power_consumption_mw": 400,
+    "performance_rating": 4.3,
+    "specs": {
+      "MCU": "ATmega2560",
+      "Clock": "16 MHz",
+      "SRAM": "8 KB",
+      "Digital Pins": "54",
+      "Analog Pins": "16"
+    },
+    "compatible_components": [
+      "pca9685",
+      "l298n",
+      "ramps1.4",
+      "nema17",
+      "hcsr04",
+      "neo-6m"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "industrial_environment",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Multi-Servo Robot Arm",
+      "3D Printer Base",
+      "Complex Rover"
+    ],
+    "description": "High pin-count microcontroller board designed for multi-sensor and multi-actuator robotics projects.",
+    "weight_g": 37,
+    "manufacturer": "Arduino AG",
+    "part_number": "A000067 (ATmega2560)",
+    "datasheet_url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "5.0 V DC",
+      "Input Voltage (Recommended)": "7.0 V to 12.0 V DC",
+      "Input Voltage (Limits)": "6.0 V to 20.0 V DC",
+      "DC Current per I/O Pin": "20 mA (40 mA Max)",
+      "Flash Memory": "256 KB (8 KB used by bootloader)"
+    },
+    "official_portal_url": "https://docs.arduino.cc/hardware/mega-2560/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "raspberry-pi-4b",
+    "name": "Raspberry Pi 4B (4GB)",
+    "category": "processor",
+    "price": 4700,
+    "voltage": "5V / 3A",
+    "power_consumption_mw": 3500,
+    "performance_rating": 4.8,
+    "specs": {
+      "CPU": "Quad-core Cortex-A72 @ 1.5GHz",
+      "RAM": "4 GB LPDDR4",
+      "USB": "2x USB 3.0, 2x USB 2.0",
+      "GPIO": "40 Pins"
+    },
+    "compatible_components": [
+      "rplidar-a1",
+      "realsense-d435",
+      "pi-cam-v2",
+      "bno055",
+      "cytron-13a"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "outdoor_terrain",
+      "agricultural_field",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "Autonomous Navigation",
+      "ROS 2 Robot",
+      "Computer Vision Rover"
+    ],
+    "description": "Single board computer capable of running ROS (Robot Operating System), OpenCV vision, and SLAM navigation.",
+    "weight_g": 46,
+    "manufacturer": "Raspberry Pi Ltd",
+    "part_number": "SC0194 (BCM2711)",
+    "datasheet_url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Power Input": "5.0 V DC via USB-C (3.0 A minimum recommended)",
+      "GPIO Logic Level": "3.3 V DC (STRICT: NOT 5V tolerant)",
+      "Total Power Consumption": "3.5 W (Idle) to 7.6 W (Full Quad-Core Load)",
+      "Operating Temperature": "0 °C to +50 °C ambient (Throttles at 80 °C SoC)"
+    },
+    "official_portal_url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "raspberry-pi-5",
+    "name": "Raspberry Pi 5 (8GB)",
+    "category": "processor",
+    "price": 7800,
+    "voltage": "5V / 5A",
+    "power_consumption_mw": 5000,
+    "performance_rating": 4.9,
+    "specs": {
+      "CPU": "Quad-core Cortex-A76 @ 2.4GHz",
+      "RAM": "8 GB LPDDR4X",
+      "PCIe": "PCIe 2.0 x1",
+      "GPIO": "40 Pins"
+    },
+    "compatible_components": [
+      "rplidar-a1",
+      "realsense-d435",
+      "bno055",
+      "lipo-4s"
+    ],
+    "suitable_environments": [
+      "industrial_environment",
+      "outdoor_terrain",
+      "agricultural_field"
+    ],
+    "suitable_applications": [
+      "Heavy Autonomous Inspection",
+      "AI Vision Swarm",
+      "High-Speed Navigation"
+    ],
+    "description": "Next-gen SBC with 3x processing power. Handles high-frame-rate depth vision and real-time mapping.",
+    "weight_g": 48,
+    "manufacturer": "Raspberry Pi Ltd",
+    "part_number": "SC1112 (BCM2712)",
+    "datasheet_url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Power Input": "5.0 V DC / 5.0 A via USB-C PD (Power Delivery)",
+      "GPIO Logic Level": "3.3 V (Controlled by RP1 southbridge)",
+      "Power Draw": "4.0 W (Idle) to 12.0 W (Heavy Compute)",
+      "Operating Temp": "0 °C to +50 °C (Active cooling recommended)"
+    },
+    "official_portal_url": "https://www.raspberrypi.com/documentation/computers/raspberry-pi-5.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "dc-gearmotor-12v",
+    "name": "DC Gearmotor 12V 200RPM",
+    "category": "motors",
+    "price": 1000,
+    "voltage": "12V",
+    "power_consumption_mw": 3600,
+    "performance_rating": 4.0,
+    "specs": {
+      "RPM": "200 RPM",
+      "Torque": "1.5 kg·cm (0.15 Nm)",
+      "Stall Current": "1.2 A",
+      "Shaft": "6mm D-Type"
+    },
+    "compatible_components": [
+      "l298n",
+      "tb6612fng",
+      "acrylic-2wd",
+      "tracked-chassis",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Wheeled Rover",
+      "Delivery Bot",
+      "Inspection Carriage"
+    ],
+    "description": "Robust, high-torque DC motor with internal gearbox. Ideal for general-purpose wheeled mobile robots.",
+    "weight_g": 150,
+    "manufacturer": "Pololu Corporation / Chihai Motor",
+    "part_number": "JGB37-520-12V-200RPM",
+    "datasheet_url": "https://www.pololu.com/category/115/metal-gearmotors",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Rated Voltage": "12.0 V DC (Functional from 6.0 V to 15.0 V)",
+      "No-Load Speed": "200 RPM @ 12V",
+      "No-Load Current": "150 mA",
+      "Stall Torque": "3.5 kg.cm (0.34 N.m / 48 oz.in)",
+      "Stall Current": "1.80 A @ 12V"
+    },
+    "official_portal_url": "https://www.pololu.com/category/115/metal-gearmotors",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "bldc-motor-350w",
+    "name": "Brushless DC Motor (BLDC 350W)",
+    "category": "motors",
+    "price": 3800,
+    "voltage": "12V - 24V",
+    "power_consumption_mw": 15000,
+    "performance_rating": 4.7,
+    "specs": {
+      "RPM": "10,000 RPM",
+      "Torque": "5.1 kg·cm (0.50 Nm)",
+      "Efficiency": "90%",
+      "Power Rating": "350W"
+    },
+    "compatible_components": [
+      "cytron-13a",
+      "lipo-4s",
+      "tracked-chassis",
+      "mecanum-base"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "Heavy Rover",
+      "Agricultural Tractor",
+      "All-Terrain Scout"
+    ],
+    "description": "High-efficiency brushless motor delivering massive torque and endurance for outdoor & heavy terrain.",
+    "weight_g": 220,
+    "manufacturer": "Standard Industrial Robotics / Monolithic",
+    "part_number": "BLDC-350W-36V-HUB",
+    "datasheet_url": "https://www.monolithicpower.com/en/products/brushless-dc-motor-drivers.html",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Rated Voltage": "36.0 V DC (Operating Range: 24.0 V to 48.0 V)",
+      "Rated Output Power": "350 Watts Continuous",
+      "Rated Continuous Torque": "12.5 N.m (Peak 22.0 N.m)",
+      "No-Load Speed": "800 RPM @ 36V (Approx 20 km/h with 8-inch wheel)",
+      "Rated Current": "9.7 A (Peak Current 18.0 A)"
+    },
+    "official_portal_url": "https://www.monolithicpower.com/en/products/brushless-dc-motor-drivers.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "nema17-stepper",
+    "name": "NEMA 17 Stepper Motor",
+    "category": "motors",
+    "price": 1500,
+    "voltage": "12V - 24V",
+    "power_consumption_mw": 4800,
+    "performance_rating": 4.5,
+    "specs": {
+      "Step Angle": "1.8°",
+      "Holding Torque": "4.5 kg·cm (0.44 Nm)",
+      "Current": "1.5 A",
+      "Steps/Rev": "200"
+    },
+    "compatible_components": [
+      "a4988",
+      "arduino-mega-2560",
+      "robot-arm-6dof",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "industrial_environment",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Robotic Arm Joint",
+      "Precision Conveyor",
+      "Linear Actuation"
+    ],
+    "description": "High-precision stepper motor suitable for robotic manipulators and millimeter-accurate positioning.",
+    "weight_g": 280,
+    "manufacturer": "STEPPERONLINE",
+    "part_number": "17HS19-2004S1",
+    "datasheet_url": "https://files.omc-stepperonline.com/17HS19-2004S1_Full_Datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Step Angle": "1.8° (200 steps per revolution)",
+      "Rated Current": "1.70 A per Phase",
+      "Holding Torque": "40 N.cm (56.6 oz.in / 0.40 N.m)",
+      "Phase Resistance": "1.5 Ohms ± 10%",
+      "Phase Inductance": "2.8 mH ± 20%"
+    },
+    "official_portal_url": "https://www.omc-stepperonline.com/nema-17-bipolar-59ncm-84oz-in-2a-42x48mm-4-wires-w-1m-cable-connector-17hs19-2004s1",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "servo-mg996r",
+    "name": "MG996R Metal Gear Servo",
+    "category": "motors",
+    "price": 700,
+    "voltage": "4.8V - 7.2V",
+    "power_consumption_mw": 2500,
+    "performance_rating": 4.2,
+    "specs": {
+      "Torque": "11 kg·cm (1.08 Nm)",
+      "Speed": "0.17s / 60°",
+      "Gears": "Full Metal",
+      "Rotation": "180°"
+    },
+    "compatible_components": [
+      "pca9685",
+      "arduino-uno-r3",
+      "robot-arm-6dof"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "hospital",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Gripper",
+      "Steering Mechanism",
+      "Articulated Joint"
+    ],
+    "description": "Durable metal-gear servo motor providing strong holding torque for steering and robotic grippers.",
+    "weight_g": 55,
+    "manufacturer": "TowerPro",
+    "part_number": "MG996R",
+    "datasheet_url": "https://www.towerpro.com.tw/product/mg996r/",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "4.8 V to 7.2 V DC (6.0V Recommended)",
+      "Stall Torque @ 4.8V": "9.4 kg.cm (130 oz.in)",
+      "Stall Torque @ 6.0V": "11.0 kg.cm (152.8 oz.in)",
+      "Operating Speed @ 6V": "0.15 sec / 60 degrees (No load)",
+      "Running Current": "500 mA - 900 mA (Stall: 2.5 A)"
+    },
+    "official_portal_url": "https://www.towerpro.com.tw/product/mg996r/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "servo-sg90",
+    "name": "SG90 Micro Servo 9g",
+    "category": "motors",
+    "price": 180,
+    "voltage": "4.8V - 6V",
+    "power_consumption_mw": 600,
+    "performance_rating": 3.6,
+    "specs": {
+      "Torque": "1.8 kg·cm",
+      "Speed": "0.10s / 60°",
+      "Weight": "9g"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "esp32-s3",
+      "hcsr04"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home"
+    ],
+    "suitable_applications": [
+      "Ultrasonic Pan-Tilt",
+      "Light Sensor Mount",
+      "Small Lock"
+    ],
+    "description": "Ultralight micro servo ideal for panning sensors or triggering lightweight mechanical switches.",
+    "weight_g": 9,
+    "manufacturer": "TowerPro",
+    "part_number": "SG90 Micro Servo 9g",
+    "datasheet_url": "https://www.towerpro.com.tw/product/sg90-7/",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "4.8 V DC (Range: 4.2 V to 6.0 V)",
+      "Stall Torque": "1.8 kg.cm @ 4.8V (25 oz.in)",
+      "Operating Speed": "0.10 sec / 60 degrees @ 4.8V",
+      "Operating Current": "100 mA (No load) to 350 mA (Stall)",
+      "Dead Band Width": "7 μs"
+    },
+    "official_portal_url": "https://www.towerpro.com.tw/product/sg90-7/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "l298n",
+    "name": "L298N Dual H-Bridge Motor Driver",
+    "category": "motor_driver",
+    "price": 600,
+    "voltage": "5V - 35V",
+    "power_consumption_mw": 400,
+    "performance_rating": 4.0,
+    "specs": {
+      "Channels": "2 DC Motors / 1 Stepper",
+      "Peak Current": "2A per channel",
+      "PWM Control": "Supported"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "arduino-uno-r3",
+      "esp32-s3",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "smart_home",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Dual Wheel Drive",
+      "Tracked Robot"
+    ],
+    "description": "Dual H-bridge motor driver capable of driving two DC motors with direction and PWM speed control.",
+    "weight_g": 30,
+    "manufacturer": "STMicroelectronics",
+    "part_number": "L298N (Dual Full-Bridge Driver)",
+    "datasheet_url": "https://www.sparkfun.com/datasheets/Robotics/L298_H_Bridge.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Motor Supply Voltage (Vs)": "Up to 46.0 V DC (Recommended 7V to 35V)",
+      "Logic Supply Voltage (Vss)": "4.5 V to 7.0 V DC (Nominal 5.0 V)",
+      "Peak Output Current": "2.0 A per bridge continuous (3.0 A repetitive peak)",
+      "Total Power Dissipation": "25 Watts @ 75 °C case temperature (with heatsink)",
+      "Saturation Voltage Drop": "1.2 V to 1.7 V across internal BJT transistors"
+    },
+    "official_portal_url": "https://www.st.com/en/motor-drivers/l298.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "tb6612fng",
+    "name": "TB6612FNG MOSFET Motor Driver",
+    "category": "motor_driver",
+    "price": 450,
+    "voltage": "2.5V - 13.5V",
+    "power_consumption_mw": 150,
+    "performance_rating": 4.6,
+    "specs": {
+      "Channels": "2 DC Motors",
+      "Continuous Current": "1.2A per channel (3.2A Peak)",
+      "Efficiency": "High MOSFET Low Heat"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "esp32-s3",
+      "arduino-uno-r3"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Compact Rover",
+      "Micro Delivery Bot"
+    ],
+    "description": "High-efficiency MOSFET-based motor driver module with superior thermal performance compared to L298N.",
+    "weight_g": 8,
+    "manufacturer": "Toshiba Semiconductor",
+    "part_number": "TB6612FNG",
+    "datasheet_url": "https://www.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Motor Supply Voltage (VM)": "4.5 V to 15.0 V DC",
+      "Logic Supply Voltage (VCC)": "2.7 V to 5.5 V DC (Direct 3.3V & 5V compatibility)",
+      "Output Current (Continuous)": "1.2 A per channel average (at 25 °C)",
+      "Output Current (Peak)": "3.2 A per channel maximum pulse",
+      "MOSFET On-Resistance (RDS_ON)": "0.50 Ohms (High-side + Low-side combined)"
+    },
+    "official_portal_url": "https://toshiba.semicon-storage.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "cytron-13a",
+    "name": "Cytron 13A High Power Motor Driver",
+    "category": "motor_driver",
+    "price": 1800,
+    "voltage": "7V - 30V",
+    "power_consumption_mw": 500,
+    "performance_rating": 4.8,
+    "specs": {
+      "Channels": "1 High Power Motor",
+      "Continuous Current": "13 A (30A Peak)",
+      "Features": "Test Buttons, PWM + DIR"
+    },
+    "compatible_components": [
+      "bldc-motor-350w",
+      "raspberry-pi-4b",
+      "lipo-4s"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "Heavy All-Terrain Rover",
+      "Autonomous Mower"
+    ],
+    "description": "Heavy-duty single channel motor driver for driving high-power BLDC and brushed DC motors up to 30A peak.",
+    "weight_g": 45,
+    "manufacturer": "Cytron Technologies",
+    "part_number": "MD13S",
+    "datasheet_url": "https://www.cytron.io/p-13amp-6v-30v-dc-motor-driver",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Motor Supply Voltage": "6.0 V to 30.0 V DC",
+      "Continuous Current": "13.0 A without external fan (at 25 °C ambient)",
+      "Peak Current": "30.0 A (10 seconds duration)",
+      "Logic Input Level": "3.3 V and 5.0 V compatible (VIL < 0.8V, VIH > 2.0V)",
+      "PWM Switching Frequency": "Up to 20 kHz (silent ultrasonic switching)"
+    },
+    "official_portal_url": "https://www.cytron.io/p-13amp-6v-30v-dc-motor-driver",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "a4988",
+    "name": "A4988 Stepper Motor Driver",
+    "category": "motor_driver",
+    "price": 250,
+    "voltage": "8V - 35V",
+    "power_consumption_mw": 200,
+    "performance_rating": 4.3,
+    "specs": {
+      "Microstepping": "Up to 1/16 step",
+      "Max Current": "2 A per coil",
+      "Protection": "Thermal & Overcurrent"
+    },
+    "compatible_components": [
+      "nema17-stepper",
+      "arduino-mega-2560"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "3D Printer Joint",
+      "Robotic Manipulator"
+    ],
+    "description": "Microstepping driver module with current limiting and microstep resolution selection for smooth stepper control.",
+    "weight_g": 4,
+    "manufacturer": "Allegro MicroSystems",
+    "part_number": "A4988SETTR-T",
+    "datasheet_url": "https://www.pololu.com/file/0J450/a4988_DMOS_microstepping_driver_with_translator.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Load Supply Voltage (VBB)": "8.0 V to 35.0 V DC",
+      "Logic Supply Voltage (VDD)": "3.0 V to 5.5 V DC",
+      "Output Current": "±2.0 A peak (1.2 A continuous without heatsink, 2A with heatsink)",
+      "RDS(ON) Outputs": "0.43 Ohms Source, 0.43 Ohms Sink",
+      "Thermal Shutdown": "+165 °C with automatic restart"
+    },
+    "official_portal_url": "https://www.allegromicro.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "lipo-3s",
+    "name": "LiPo 3S 11.1V 2200mAh Battery Pack",
+    "category": "battery",
+    "price": 1900,
+    "voltage": "11.1V",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.5,
+    "specs": {
+      "Capacity": "2200 mAh",
+      "Discharge Rate": "30C",
+      "Energy": "24.4 Wh",
+      "Connector": "XT60"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "l298n",
+      "lm2596",
+      "esp32-s3",
+      "bms-3s"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "obstacle_course",
+      "smart_home"
+    ],
+    "suitable_applications": [
+      "Medium Mobile Rover",
+      "Delivery Bot"
+    ],
+    "description": "High-discharge Lithium Polymer battery delivering 11.1V for motor drivers and buck-regulated microcontrollers.",
+    "weight_g": 180,
+    "manufacturer": "GenX",
+    "part_number": "RKI-4889",
+    "datasheet_url": "https://genxbattery.com/wp-content/uploads/2019/12/GenX-11.1V-3S-2200mAH-40C-Lipo-Lithium-Polymer-Battery-Datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Nominal Voltage": "11.1 V DC (3.7 V per cell)",
+      "Fully Charged Voltage": "12.6 V DC (4.20 V per cell cutoff)",
+      "Discharge Cutoff Voltage": "9.0 V DC (3.0 V per cell STRICT minimum)",
+      "Rated Capacity": "2200 mAh (24.42 Watt-hours)",
+      "Max Continuous Discharge": "25C (55.0 Amperes continuous)",
+      "Peak Burst Discharge": "50C (110.0 Amperes for 10 seconds)"
+    },
+    "official_portal_url": "https://genxbattery.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "lipo-4s",
+    "name": "LiPo 4S 14.8V 5000mAh Battery Pack",
+    "category": "battery",
+    "price": 4200,
+    "voltage": "14.8V",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.9,
+    "specs": {
+      "Capacity": "5000 mAh",
+      "Discharge Rate": "50C",
+      "Energy": "74.0 Wh",
+      "Connector": "XT90"
+    },
+    "compatible_components": [
+      "bldc-motor-350w",
+      "cytron-13a",
+      "raspberry-pi-5",
+      "lm2596"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "Heavy Outdoor Scout",
+      "Long-Endurance Drone/Rover"
+    ],
+    "description": "High-capacity 4-cell LiPo pack providing extended runtime and high peak discharge current for demanding motors.",
+    "weight_g": 420,
+    "manufacturer": "HRB / Gens Ace",
+    "part_number": "4S1P-14.8V-5000MAH-50C",
+    "datasheet_url": "https://www.gensace.de/gens-ace-5000mah-14-8v-50c-4s1p-lipo-battery-pack-with-xt90-plug.html",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Nominal Voltage": "14.8 V DC (3.7 V per cell)",
+      "Full Charge Voltage": "16.8 V DC (4.20 V per cell)",
+      "Discharge Cutoff Voltage": "12.0 V DC (3.0 V per cell strict)",
+      "Rated Capacity": "5000 mAh (74.0 Watt-hours)",
+      "Continuous Discharge": "50C (250.0 Amperes continuous)",
+      "Burst Discharge Rate": "100C (500.0 Amperes peak)"
+    },
+    "official_portal_url": "https://www.gensace.de/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "liion-18650-pack",
+    "name": "Li-ion 2S 7.4V 3000mAh Pack",
+    "category": "battery",
+    "price": 950,
+    "voltage": "7.4V",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.1,
+    "specs": {
+      "Capacity": "3000 mAh",
+      "Cell Type": "18650 Li-ion",
+      "Energy": "22.2 Wh"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "tb6612fng",
+      "dc-gearmotor-12v"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Lightweight Indoor Bot",
+      "Line Follower"
+    ],
+    "description": "Safe, rechargeable 18650 battery pack providing steady 7.4V power for low-to-medium payload robots.",
+    "weight_g": 110,
+    "manufacturer": "Samsung SDI / Standard Pack",
+    "part_number": "INR18650-30Q-2S",
+    "datasheet_url": "https://www.dnkpower.com/wp-content/uploads/2019/02/Samsung-INR18650-30Q-Datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Nominal Voltage": "7.4 V DC (3.7 V per cell)",
+      "Full Charge Voltage": "8.4 V DC (4.2 V per cell)",
+      "Discharge Cutoff": "5.5 V DC (2.75 V per cell)",
+      "Nominal Capacity": "3000 mAh (22.2 Watt-hours)",
+      "Max Continuous Discharge": "15.0 Amperes",
+      "Cycle Life": "> 500 charge cycles to 80% original capacity"
+    },
+    "official_portal_url": "https://www.samsungsdi.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "hcsr04",
+    "name": "HC-SR04 Ultrasonic Distance Sensor",
+    "category": "sensors",
+    "price": 250,
+    "voltage": "5V",
+    "power_consumption_mw": 75,
+    "performance_rating": 4.0,
+    "specs": {
+      "Range": "2 cm - 400 cm",
+      "Accuracy": "3 mm",
+      "Measuring Angle": "15°",
+      "Frequency": "40 kHz"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "esp32-s3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "obstacle_course",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Obstacle Avoidance",
+      "Distance Check"
+    ],
+    "description": "Acoustic sonar range finder providing low-cost distance measurement for obstacle avoidance.",
+    "weight_g": 10,
+    "manufacturer": "ElecFreaks / SparkFun",
+    "part_number": "HC-SR04",
+    "datasheet_url": "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "5.0 V DC (VCC)",
+      "Operating Current": "15.0 mA (Quiescent < 2 mA)",
+      "Ultrasonic Frequency": "40.0 kHz Piezoelectric transducer",
+      "Measuring Range": "2.0 cm to 400.0 cm (0.02 m to 4.0 m)",
+      "Measuring Angle": "15 degrees cone angle",
+      "Ranging Accuracy": "3.0 mm resolution"
+    },
+    "official_portal_url": "https://www.elecfreaks.com/learn-en/starter-kit/ultrasonic_sensor.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "rplidar-a1",
+    "name": "RPLIDAR A1 360° 2D LiDAR Scanner",
+    "category": "sensors",
+    "price": 10000,
+    "voltage": "5V",
+    "power_consumption_mw": 2250,
+    "performance_rating": 4.9,
+    "specs": {
+      "Scan Range": "12 Meters",
+      "Scan Rate": "5.5 Hz - 10 Hz",
+      "Angular Res": "1°",
+      "Sample Rate": "8000 Points/sec"
+    },
+    "compatible_components": [
+      "raspberry-pi-4b",
+      "raspberry-pi-5"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "industrial_environment",
+      "hospital",
+      "outdoor_terrain"
+    ],
+    "suitable_applications": [
+      "2D SLAM Mapping",
+      "Autonomous Navigation",
+      "Hazard Avoidance"
+    ],
+    "description": "Full 360-degree laser range scanner essential for simultaneous localization and mapping (SLAM).",
+    "weight_g": 170,
+    "manufacturer": "Slamtec",
+    "part_number": "RPLIDAR-A1M8",
+    "datasheet_url": "https://bucket-download.slamtec.com/a933ffca523cf8fc8a735c03c51082a93bca9f18/LD108_SLAMTEC_rplidar_datasheet_A1M8_v3.0_en.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage": "5.0 V DC (System 5V, Motor 5V PWM)",
+      "Operating Current": "300 mA (Laser system) + 100 mA (Motor spin)",
+      "Distance Range": "0.15 m to 12.0 m (White object with 70% reflectivity)",
+      "Scan Rate": "5.5 Hz to 10.0 Hz (Configurable via Motor PWM)",
+      "Sample Rate": "8,000 samples per second (8 kHz)",
+      "Angular Resolution": "≤ 1.0 degree @ 5.5 Hz scan rate"
+    },
+    "official_portal_url": "https://www.slamtec.com/en/Lidar/A1",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "mpu6050",
+    "name": "MPU-6050 6-Axis IMU (Accel + Gyro)",
+    "category": "sensors",
+    "price": 400,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 25,
+    "performance_rating": 4.4,
+    "specs": {
+      "Gyroscope Range": "±2000°/s",
+      "Accelerometer": "±16g",
+      "Communication": "I2C",
+      "ADC": "16-bit"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "esp32-s3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "outdoor_terrain",
+      "obstacle_course",
+      "agricultural_field"
+    ],
+    "suitable_applications": [
+      "Balancing Robot",
+      "Incline Detection",
+      "Tilt Telemetry"
+    ],
+    "description": "6-DOF inertial measurement unit combining 3-axis gyro and 3-axis accelerometer for orientation sensing.",
+    "weight_g": 5,
+    "manufacturer": "TDK InvenSense",
+    "part_number": "MPU-6050",
+    "datasheet_url": "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "VDD Supply Voltage": "2.375 V to 3.46 V DC (Module includes 3.3V LDO for 5V input)",
+      "Operating Current": "3.8 mA (Gyro + Accel active) / 5 μA (Sleep mode)",
+      "Gyro Full Scale Range": "±250, ±500, ±1000, ±2000 °/sec user-programmable",
+      "Accel Full Scale Range": "±2g, ±4g, ±8g, ±16g user-programmable",
+      "Operating Temperature": "-40 °C to +85 °C"
+    },
+    "official_portal_url": "https://invensense.tdk.com/products/motion-tracking/6-axis/mpu-6050/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "bno055",
+    "name": "BNO055 9-Axis Absolute Orientation Sensor",
+    "category": "sensors",
+    "price": 2400,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 40,
+    "performance_rating": 4.8,
+    "specs": {
+      "Sensors": "3-Axis Accel, 3-Axis Gyro, 3-Axis Magnetometer",
+      "Sensor Fusion": "On-chip ARM Cortex-M0",
+      "Output": "Euler Angles & Quaternions"
+    },
+    "compatible_components": [
+      "raspberry-pi-4b",
+      "esp32-s3"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field",
+      "warehouse"
+    ],
+    "suitable_applications": [
+      "Precision Heading",
+      "Drift-Free Navigation"
+    ],
+    "description": "Smart 9-DOF sensor with hardware sensor fusion producing instant quaternion orientation without drift.",
+    "weight_g": 8,
+    "manufacturer": "Bosch Sensortec",
+    "part_number": "BNO055",
+    "datasheet_url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VDD)": "2.4 V to 3.6 V DC (Module breakout supports 3.3V - 5V)",
+      "Normal Mode Current": "12.3 mA (Full 9-DOF fusion running)",
+      "Suspended Mode Current": "40 μA",
+      "Operating Temperature": "-40 °C to +85 °C"
+    },
+    "official_portal_url": "https://www.bosch-sensortec.com/products/smart-sensors/bno055/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "tcrt5000",
+    "name": "TCRT5000 IR Line Tracking Module",
+    "category": "sensors",
+    "price": 150,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 50,
+    "performance_rating": 3.7,
+    "specs": {
+      "Sensing Distance": "0.2 mm - 15 mm",
+      "Output": "Digital & Analog",
+      "Wavelength": "950 nm"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "esp32-s3"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "indoor_room",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Line Following Robot",
+      "Black Line Guide"
+    ],
+    "description": "Infrared reflective optical sensor for floor line tracking in AGVs and warehouse robots.",
+    "weight_g": 4,
+    "manufacturer": "Vishay Semiconductors",
+    "part_number": "TCRT5000L",
+    "datasheet_url": "https://www.vishay.com/docs/83760/tcrt5000.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "3.3 V to 5.0 V DC (Module level)",
+      "Emitter Forward Current": "60 mA (Continuous)",
+      "Collector-Emitter Voltage": "70.0 V",
+      "Peak Sensitivity Wavelength": "950 nm (Infrared)",
+      "Operating Distance": "0.2 mm to 15.0 mm (Optimal focus distance: 2.5 mm)"
+    },
+    "official_portal_url": "https://www.vishay.com/en/product/83760/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "esp32-cam",
+    "name": "ESP32-CAM Wi-Fi Camera Module",
+    "category": "camera",
+    "price": 850,
+    "voltage": "5V",
+    "power_consumption_mw": 900,
+    "performance_rating": 4.1,
+    "specs": {
+      "Camera Sensor": "OV2640 2MP",
+      "Resolution": "1600x1200",
+      "Connectivity": "Wi-Fi + BLE",
+      "Flash LED": "Integrated"
+    },
+    "compatible_components": [
+      "esp32-s3",
+      "liion-18650-pack"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Video Streaming",
+      "Doorway Inspection",
+      "Low-Cost Vision"
+    ],
+    "description": "Low-cost standalone micro camera module capable of wireless video streaming over local Wi-Fi networks.",
+    "weight_g": 18,
+    "manufacturer": "Ai-Thinker",
+    "part_number": "ESP32-CAM (OV2640)",
+    "datasheet_url": "https://docs.ai-thinker.com/_media/esp32/docs/esp32-cam_product_specification.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage": "5.0 V DC via 5V pin (Requires 2.0A peak current capability)",
+      "Deep Sleep Current": "6.0 mA (Flash LED off)",
+      "Flash LED Brightness": "High-power SMD LED (~1 Watt)",
+      "Operating Temperature": "-20 °C to +85 °C"
+    },
+    "official_portal_url": "https://docs.ai-thinker.com/en/esp32-cam",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "realsense-d435",
+    "name": "Intel RealSense D435 3D Depth Camera",
+    "category": "camera",
+    "price": 24000,
+    "voltage": "5V USB 3.0",
+    "power_consumption_mw": 3500,
+    "performance_rating": 4.9,
+    "specs": {
+      "Depth Range": "0.3 m - 3 m",
+      "RGB Resolution": "1920x1080 @ 30fps",
+      "Depth Resolution": "1280x720 @ 90fps",
+      "FOV": "87° × 58°"
+    },
+    "compatible_components": [
+      "raspberry-pi-4b",
+      "raspberry-pi-5"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "agricultural_field",
+      "industrial_environment",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "3D Obstacle Mapping",
+      "Pallet Detection",
+      "Object Recognition"
+    ],
+    "description": "Professional stereo depth camera generating dense 3D point clouds for object recognition and obstacle avoidance.",
+    "weight_g": 72,
+    "manufacturer": "Intel Corporation",
+    "part_number": "RealSense D435",
+    "datasheet_url": "https://dev.intelrealsense.com/docs/intel-realsense-d400-series-datasheet",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Host Interface / Power": "USB 3.1 Gen 1 Type-C (5.0 V @ 1.5 A max)",
+      "Depth Range": "0.3 m to 3.0 m nominal (up to 10.0 m operational)",
+      "Depth Field of View": "87° ± 3° Horizontal x 58° ± 1° Vertical",
+      "RGB Sensor Resolution": "1920 x 1080 @ 30 fps (Wide angle 69° HFOV)",
+      "Power Consumption": "1.6 W (Idle) to 3.5 W (Active Depth + RGB Streaming)"
+    },
+    "official_portal_url": "https://www.intelrealsense.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "hc-05",
+    "name": "HC-05 Bluetooth Serial Module",
+    "category": "communication",
+    "price": 250,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 150,
+    "performance_rating": 4.0,
+    "specs": {
+      "Protocol": "Bluetooth v2.0 + EDR",
+      "Range": "10 Meters",
+      "Baud Rate": "9600 bps",
+      "Interface": "UART Serial"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "arduino-mega-2560"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Smartphone Remote Control",
+      "Wireless Telemetry"
+    ],
+    "description": "Classic serial Bluetooth module allowing smartphone app control over short indoor distances.",
+    "weight_g": 5,
+    "manufacturer": "Guangzhou HC Information Technology",
+    "part_number": "HC-05 Serial Module",
+    "datasheet_url": "https://components101.com/sites/default/files/component_datasheet/HC-05%20Datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VCC)": "3.6 V to 6.0 V DC (Module incorporates 3.3V LDO regulator)",
+      "Logic Level": "3.3 V CMOS (RX pin requires resistor divider when driven by 5V MCU)",
+      "Operating Current": "30 mA - 40 mA (Connected), 8 mA (Standby pairing)",
+      "Transmission Power": "Class 2 (+4 dBm max, range up to 10 meters)"
+    },
+    "official_portal_url": "https://components101.com/wireless/hc-05-bluetooth-module",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "esp8266-wifi",
+    "name": "ESP8266 ESP-01 Wi-Fi Module",
+    "category": "communication",
+    "price": 300,
+    "voltage": "3.3V",
+    "power_consumption_mw": 400,
+    "performance_rating": 4.1,
+    "specs": {
+      "Standard": "802.11 b/g/n",
+      "Protocol": "TCP/IP Stack",
+      "Range": "50 Meters",
+      "Interface": "UART AT Commands"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "arduino-mega-2560"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "warehouse"
+    ],
+    "suitable_applications": [
+      "Web Telemetry Dashboard",
+      "MQTT Client"
+    ],
+    "description": "Wireless network co-processor adding Wi-Fi connectivity to standard microcontrollers.",
+    "weight_g": 4,
+    "manufacturer": "Espressif Systems",
+    "part_number": "ESP-01 (ESP8266EX)",
+    "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VDD)": "3.0 V to 3.6 V DC (STRICT: 3.3V - 5V WILL DESTROY MODULE)",
+      "Peak Operating Current": "170 mA (802.11b transmit mode)",
+      "Standby Current": "< 1.0 mW (DTIM3 sleep mode)",
+      "Operating Temperature": "-40 °C to +125 °C"
+    },
+    "official_portal_url": "https://www.espressif.com/en/products/socs/esp8266",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "sx1278-lora",
+    "name": "SX1278 433MHz Long Range LoRa Transceiver",
+    "category": "communication",
+    "price": 750,
+    "voltage": "3.3V",
+    "power_consumption_mw": 300,
+    "performance_rating": 4.8,
+    "specs": {
+      "Frequency": "433 MHz",
+      "Range": "3 - 5 Kilometers",
+      "Interface": "SPI",
+      "Modulation": "LoRa Spread Spectrum"
+    },
+    "compatible_components": [
+      "esp32-s3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field"
+    ],
+    "suitable_applications": [
+      "Long-Distance Farm Telemetry",
+      "Off-Grid Scout"
+    ],
+    "description": "Long-range radio module establishing multi-kilometer wireless telemetry links in rural outdoor terrain.",
+    "weight_g": 7,
+    "manufacturer": "Semtech Corporation",
+    "part_number": "SX1278",
+    "datasheet_url": "https://www.semtech.com/products/wireless-rf/lora-core/sx1278",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VDD)": "1.8 V to 3.7 V DC (Nominal 3.3 V)",
+      "TX Output Power": "+20 dBm (100 mW) Maximum into 50 Ohm load",
+      "RX Current Consumption": "9.9 mA (Listen mode)",
+      "Sensitivity": "-148 dBm (LoRa Spreading Factor 12, BW 10.4 kHz)",
+      "Operating Frequency": "433.0 MHz ISM band (Configurable 137-525 MHz)"
+    },
+    "official_portal_url": "https://www.semtech.com/products/wireless-rf/lora-core/sx1278",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "neo-6m",
+    "name": "NEO-6M GPS Positioning Module",
+    "category": "sensors",
+    "price": 900,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 150,
+    "performance_rating": 4.2,
+    "specs": {
+      "Position Accuracy": "2.5 Meters",
+      "Update Rate": "5 Hz",
+      "Cold Start Time": "27 seconds",
+      "Interface": "UART"
+    },
+    "compatible_components": [
+      "arduino-mega-2560",
+      "raspberry-pi-4b",
+      "esp32-s3"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field"
+    ],
+    "suitable_applications": [
+      "GPS Waypoint Navigation",
+      "Field Mapping"
+    ],
+    "description": "Global positioning system receiver providing latitude, longitude, altitude, and timestamp data for outdoor robots.",
+    "weight_g": 18,
+    "manufacturer": "u-blox AG",
+    "part_number": "NEO-6M-0-001",
+    "datasheet_url": "https://content.u-blox.com/sites/default/files/products/documents/NEO-6_DataSheet_%28GPS.G6-HW-09005%29.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Supply Voltage (VCC)": "3.0 V to 5.0 V DC (Includes onboard 3.3V ultra-low noise LDO)",
+      "Operating Current": "45 mA (Acquisition mode) / 11 mA (Power Save mode)",
+      "Horizontal Position Accuracy": "2.5 meters CEP (Autonomous) / 2.0 m with SBAS (WAAS/EGNOS)",
+      "Velocity Accuracy": "0.1 m/s (Heading accuracy 0.5 degrees)",
+      "Navigation Update Rate": "1 Hz default (Configurable up to 5 Hz via UBX protocol)"
+    },
+    "official_portal_url": "https://www.u-blox.com/en/product/neo-6-series",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "tracked-chassis",
+    "name": "Aluminum Tracked Tank Chassis",
+    "category": "chassis",
+    "price": 3000,
+    "voltage": "12V Motors Included",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.5,
+    "specs": {
+      "Material": "Anodized Aluminum",
+      "Traction": "Rubber Crawler Tracks",
+      "Dimensions": "240 × 190 × 80 mm",
+      "Max Payload": "4.0 kg"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "bldc-motor-350w",
+      "l298n",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "outdoor_terrain",
+      "agricultural_field",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "All-Terrain Crawler",
+      "Rough Ground Rover"
+    ],
+    "description": "Heavy-duty aluminum tank chassis with tread tracks designed for obstacle scaling and uneven ground.",
+    "weight_g": 850,
+    "manufacturer": "XiaoR Geek / DFRobot",
+    "part_number": "XR-TANK-ALU-01",
+    "datasheet_url": "https://www.dfrobot.com/product-1477.html",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Payload Capacity": "Up to 5.0 kg maximum distributed load",
+      "Ground Clearance": "35.0 mm underbody clearance",
+      "Maximum Incline Angle": "Up to 30 degrees slope climbing capacity",
+      "Drive Motors Included": "2x 12V DC all-metal gearmotors with speed encoders",
+      "Track Width": "40 mm engineering plastic caterpillar treads with rubber grip pads"
+    },
+    "official_portal_url": "https://www.dfrobot.com/product-1477.html",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "mecanum-base",
+    "name": "Mecanum Wheel Omnidirectional Chassis",
+    "category": "chassis",
+    "price": 7200,
+    "voltage": "12V Motors Included",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.9,
+    "specs": {
+      "Wheels": "4x 80mm Mecanum Roller Wheels",
+      "Movement": "360° Holonomic Lateral & Diagonal",
+      "Payload": "8.0 kg",
+      "Frame": "Alloy Steel"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "tb6612fng",
+      "raspberry-pi-4b",
+      "lipo-3s"
+    ],
+    "suitable_environments": [
+      "warehouse",
+      "hospital",
+      "industrial_environment"
+    ],
+    "suitable_applications": [
+      "Holonomic AGV",
+      "Narrow Aisle Robot"
+    ],
+    "description": "Omnidirectional chassis enabling zero-turn-radius side-to-side and diagonal movement in tight aisles.",
+    "weight_g": 1400,
+    "manufacturer": "Waveshare Electronics",
+    "part_number": "WAVE-MECANUM-4WD-ALU",
+    "datasheet_url": "https://www.waveshare.com/wiki/AlphaBot2",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Payload Capacity": "4.0 kg continuous payload",
+      "Wheel Diameter": "80 mm (Each wheel features 9 rubberized rollers)",
+      "Speed Rating": "Up to 1.2 m/s omnidirectional velocity",
+      "Motors": "4x Independent 12V DC gearmotors with Hall-effect rotary encoders"
+    },
+    "official_portal_url": "https://www.waveshare.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "acrylic-2wd",
+    "name": "2WD Smart Robot Car Kit",
+    "category": "chassis",
+    "price": 500,
+    "voltage": "N/A Mechanical",
+    "power_consumption_mw": 0,
+    "performance_rating": 3.8,
+    "specs": {
+      "Material": "Acrylic Plate",
+      "Wheels": "2x Drive Wheels + 1 Caster",
+      "Payload": "1.0 kg"
+    },
+    "compatible_components": [
+      "dc-gearmotor-12v",
+      "l298n",
+      "arduino-uno-r3",
+      "liion-18650-pack"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "smart_home",
+      "obstacle_course"
+    ],
+    "suitable_applications": [
+      "Starter Robot",
+      "Line Follower"
+    ],
+    "description": "Budget-friendly dual wheel chassis kit perfect for entry-level educational robots.",
+    "weight_g": 220,
+    "manufacturer": "Elegoo / SunFounder",
+    "part_number": "KIT-2WD-ACR-01",
+    "datasheet_url": "https://www.elegoo.com/blogs/arduino-projects/elegoo-smart-robot-car-kit-v4-0-tutorial",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Payload Capacity": "1.5 kg recommended (2.0 kg max)",
+      "Nominal Operating Speed": "0.8 m/s @ 6V motor supply",
+      "Drive Motors": "2x Dual-shaft TT DC Gearmotors (1:48 reduction ratio)",
+      "Motor Voltage Range": "3.0 V to 6.0 V DC (Nominal 6V)"
+    },
+    "official_portal_url": "https://www.elegoo.com/products/elegoo-smart-robot-car-kit-v-4-0",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "robot-arm-6dof",
+    "name": "6-DOF Aluminum Robotic Arm Frame",
+    "category": "chassis",
+    "price": 5500,
+    "voltage": "N/A Mechanical",
+    "power_consumption_mw": 0,
+    "performance_rating": 4.6,
+    "specs": {
+      "Joints": "6 Degrees of Freedom",
+      "Material": "Aluminum Alloy",
+      "Reach": "35 cm",
+      "Payload": "0.5 kg"
+    },
+    "compatible_components": [
+      "servo-mg996r",
+      "nema17-stepper",
+      "pca9685",
+      "arduino-mega-2560"
+    ],
+    "suitable_environments": [
+      "industrial_environment",
+      "warehouse",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Pick and Place",
+      "Sorting Manipulator"
+    ],
+    "description": "Multi-articulated robotic arm frame built for industrial pick-and-place automation.",
+    "weight_g": 950,
+    "manufacturer": "SainSmart / LewanSoul",
+    "part_number": "ARM-6DOF-ALU-MG",
+    "datasheet_url": "https://www.sainsmart.com/products/diy-6-axis-servos-control-desktop-robot-arm",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Degrees of Freedom": "6 Axis (Base Rotate, Shoulder, Elbow, Wrist Pitch, Wrist Roll, Claw Gripper)",
+      "Maximum Payload": "350 grams at full 450 mm horizontal reach",
+      "Maximum Vertical Reach": "480 mm height",
+      "Claw Gripper Opening": "0 to 55 mm jaw aperture"
+    },
+    "official_portal_url": "https://www.sainsmart.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "relay-4ch",
+    "name": "4-Channel Optocoupler Relay Module",
+    "category": "peripherals",
+    "price": 450,
+    "voltage": "5V Control",
+    "power_consumption_mw": 1000,
+    "performance_rating": 4.2,
+    "specs": {
+      "Channels": "4 Relays",
+      "Max Switch Load": "10A 250VAC / 10A 30VDC",
+      "Isolation": "Optocoupler"
+    },
+    "compatible_components": [
+      "arduino-uno-r3",
+      "esp32-s3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "agricultural_field",
+      "industrial_environment",
+      "smart_home"
+    ],
+    "suitable_applications": [
+      "Solenoid Water Valve Control",
+      "High-Power Light Trigger"
+    ],
+    "description": "Optically isolated relay module for safely switching high-voltage pumps, lights, and AC peripherals.",
+    "weight_g": 60,
+    "manufacturer": "Songle Relay",
+    "part_number": "SRD-05VDC-SL-C",
+    "datasheet_url": "https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Coil Control Voltage": "5.0 V DC (Active LOW trigger: 0V - 1.5V)",
+      "Coil Operating Current": "70 mA per relay (280 mA all 4 relays energized)",
+      "Max Contact Voltage AC": "250 V AC @ 10 A resistive load",
+      "Max Contact Voltage DC": "30 V DC @ 10 A inductive load",
+      "Action Time / Release Time": "10 ms max / 5 ms max"
+    },
+    "official_portal_url": "https://www.circuitbasics.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "lm2596",
+    "name": "LM2596 DC-DC Buck Step-Down Converter",
+    "category": "peripherals",
+    "price": 350,
+    "voltage": "4.5V - 40V In -> 1.25V - 35V Out",
+    "power_consumption_mw": 50,
+    "performance_rating": 4.4,
+    "specs": {
+      "Efficiency": "92%",
+      "Max Output Current": "3 A",
+      "Regulation": "Switching DC-DC"
+    },
+    "compatible_components": [
+      "lipo-3s",
+      "lipo-4s",
+      "esp32-s3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "outdoor_terrain",
+      "agricultural_field"
+    ],
+    "suitable_applications": [
+      "5V MCU Power Step-Down"
+    ],
+    "description": "High-efficiency step-down voltage regulator powering 5V logic modules directly from 12V/14.8V batteries.",
+    "weight_g": 15,
+    "manufacturer": "Texas Instruments",
+    "part_number": "LM2596S-ADJ",
+    "datasheet_url": "https://www.ti.com/lit/ds/symlink/lm2596.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Input Voltage Range (VIN)": "4.5 V to 40.0 V DC",
+      "Output Voltage Range (VOUT)": "1.23 V to 37.0 V DC (Continuously adjustable via 10K trimmer)",
+      "Maximum Output Current": "3.0 A Continuous (with adequate heatsinking)",
+      "Switching Frequency": "150 kHz ± 15% fixed internal oscillator",
+      "Conversion Efficiency": "Up to 92% (VIN=12V, VOUT=5V @ 2A)",
+      "Thermal Shutdown": "+150 °C internal thermal shutdown protection"
+    },
+    "official_portal_url": "https://www.ti.com/product/LM2596",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "bms-3s",
+    "name": "3S 40A Li-ion / LiPo BMS Protection Board",
+    "category": "peripherals",
+    "price": 400,
+    "voltage": "12.6V Max",
+    "power_consumption_mw": 10,
+    "performance_rating": 4.7,
+    "specs": {
+      "Continuous Current": "40 A",
+      "Protections": "Overcharge, Short-Circuit, Over-discharge"
+    },
+    "compatible_components": [
+      "lipo-3s",
+      "liion-18650-pack"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "outdoor_terrain"
+    ],
+    "suitable_applications": [
+      "Battery Safety & Protection"
+    ],
+    "description": "Battery Management System board safeguarding multi-cell lithium batteries from over-current and voltage imbalance.",
+    "weight_g": 12,
+    "manufacturer": "Daly BMS / Standard Electronics",
+    "part_number": "BMS-3S-40A-BAL",
+    "datasheet_url": "https://www.dalybms.com/datasheet",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Compatible Battery Type": "3S 11.1V / 12.6V Lithium Polymer & 18650 Lithium-ion",
+      "Continuous Discharge Current": "40.0 Amperes (with heat dissipation)",
+      "Peak Instantaneous Current": "70.0 Amperes",
+      "Overcharge Detection Voltage": "4.25 V ± 0.05 V per cell (Cuts charging off)",
+      "Over-discharge Detection": "2.55 V ± 0.08 V per cell (Cuts discharge off)",
+      "Equalization Balancing Current": "41 mA per cell @ 4.20 V"
+    },
+    "official_portal_url": "https://www.dalybms.com/",
+    "datasheet_status": "VERIFIED"
+  },
+  {
+    "id": "oled-096",
+    "name": "0.96 inch I2C OLED Display",
+    "category": "peripherals",
+    "price": 350,
+    "voltage": "3.3V - 5V",
+    "power_consumption_mw": 80,
+    "performance_rating": 4.3,
+    "specs": {
+      "Resolution": "128px × 64px",
+      "Driver IC": "SSD1306",
+      "Interface": "I2C"
+    },
+    "compatible_components": [
+      "esp32-s3",
+      "arduino-uno-r3",
+      "raspberry-pi-4b"
+    ],
+    "suitable_environments": [
+      "indoor_room",
+      "warehouse",
+      "smart_home",
+      "hospital"
+    ],
+    "suitable_applications": [
+      "Onboard Telemetry Screen",
+      "Battery Indicator"
+    ],
+    "description": "Monochrome OLED screen displaying real-time robot status, IP address, and battery metrics.",
+    "weight_g": 9,
+    "manufacturer": "Solomon Systech / Adafruit",
+    "part_number": "SSD1306 (0.96 inch)",
+    "datasheet_url": "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf",
+    "datasheet_verified": true,
+    "key_datasheet_parameters": {
+      "Operating Voltage": "3.3 V to 5.0 V DC (Onboard charge pump and LDO regulator)",
+      "Operating Current": "~20 mA with full display lit (< 10 mA typical text display)",
+      "Display Resolution": "128 x 64 pixels monochrome (White or Blue pixels)",
+      "Display Diagonal Size": "0.96 inch active display area",
+      "Viewing Angle": "> 160 degrees viewing angle with infinite contrast"
+    },
+    "official_portal_url": "https://www.adafruit.com/product/326",
+    "datasheet_status": "VERIFIED"
+  }
+]

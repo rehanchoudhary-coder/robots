@@ -1,0 +1,272 @@
+#VRML_SIM R2023b utf8
+# license: Apache License 2.0
+# Differential-Drive Robot PROTO for Budget-Based Robot Simulator
+# Configurable chassis, differential drive motors, caster wheel, distance sensors, lidar, and camera.
+
+PROTO BudgetRobot [
+  field SFVec3f    translation         0 0 0.05
+  field SFRotation rotation            0 0 1 0
+  field SFString   name                "smart_robot"
+  field SFString   controller          "smart_robot_controller"
+  field SFString   customData          ""
+  field SFFloat    chassisMass         1.2
+  field SFVec3f    chassisSize         0.28 0.22 0.08
+  field SFFloat    wheelRadius         0.04
+  field SFFloat    wheelWidth          0.02
+  field SFFloat    trackWidth          0.20
+  field SFColor    chassisColor        0.06 0.10 0.18
+  field SFColor    wheelColor          0.12 0.42 0.86
+  field SFBool     hasLidar            TRUE
+  field SFBool     hasCamera           TRUE
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    customData IS customData
+    children [
+      # Main Robot Chassis Body
+      Solid {
+        translation 0 0 0.04
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS chassisColor
+              roughness 0.35
+              metalness 0.65
+            }
+            geometry Box {
+              size IS chassisSize
+            }
+          }
+        ]
+        boundingObject Box {
+          size IS chassisSize
+        }
+        physics Physics {
+          density -1
+          mass IS chassisMass
+        }
+      }
+
+      # Left Wheel HingeJoint
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 1 0
+          anchor 0 %{= fields.trackWidth.value / 2.0 }% %{= fields.wheelRadius.value }%
+        }
+        device [
+          RotationalMotor {
+            name "left_motor"
+            maxVelocity 15.0
+            maxTorque 1.8
+          }
+          PositionSensor {
+            name "left_wheel_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0 %{= fields.trackWidth.value / 2.0 }% %{= fields.wheelRadius.value }%
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor IS wheelColor
+                roughness 0.8
+                metalness 0.2
+              }
+              geometry Cylinder {
+                height IS wheelWidth
+                radius IS wheelRadius
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            height IS wheelWidth
+            radius IS wheelRadius
+          }
+          physics Physics {
+            density -1
+            mass 0.12
+          }
+        }
+      }
+
+      # Right Wheel HingeJoint
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 1 0
+          anchor 0 %{= -fields.trackWidth.value / 2.0 }% %{= fields.wheelRadius.value }%
+        }
+        device [
+          RotationalMotor {
+            name "right_motor"
+            maxVelocity 15.0
+            maxTorque 1.8
+          }
+          PositionSensor {
+            name "right_wheel_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0 %{= -fields.trackWidth.value / 2.0 }% %{= fields.wheelRadius.value }%
+          rotation 1 0 0 1.5708
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor IS wheelColor
+                roughness 0.8
+                metalness 0.2
+              }
+              geometry Cylinder {
+                height IS wheelWidth
+                radius IS wheelRadius
+              }
+            }
+          ]
+          boundingObject Cylinder {
+            height IS wheelWidth
+            radius IS wheelRadius
+          }
+          physics Physics {
+            density -1
+            mass 0.12
+          }
+        }
+      }
+
+      # Front Caster Ball Support
+      Solid {
+        translation 0.10 0 0.02
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.8 0.8 0.85
+              roughness 0.2
+              metalness 0.9
+            }
+            geometry Sphere {
+              radius 0.02
+            }
+          }
+        ]
+        boundingObject Sphere {
+          radius 0.02
+        }
+        physics Physics {
+          density -1
+          mass 0.05
+        }
+      }
+
+      # Rear Caster Ball Support
+      Solid {
+        translation -0.10 0 0.02
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.8 0.8 0.85
+              roughness 0.2
+              metalness 0.9
+            }
+            geometry Sphere {
+              radius 0.02
+            }
+          }
+        ]
+        boundingObject Sphere {
+          radius 0.02
+        }
+        physics Physics {
+          density -1
+          mass 0.05
+        }
+      }
+
+      # Distance Sensors Array (Front, Front-Left, Front-Right, Left, Right)
+      DistanceSensor {
+        translation 0.14 0 0.05
+        rotation 0 0 1 0
+        name "ds_front"
+        lookupTable [ 0 0 0, 4.0 4000 0 ]
+        numberOfRays 3
+        aperture 0.4
+      }
+      DistanceSensor {
+        translation 0.13 0.07 0.05
+        rotation 0 0 1 0.5236
+        name "ds_front_left"
+        lookupTable [ 0 0 0, 4.0 4000 0 ]
+        numberOfRays 3
+        aperture 0.4
+      }
+      DistanceSensor {
+        translation 0.13 -0.07 0.05
+        rotation 0 0 1 -0.5236
+        name "ds_front_right"
+        lookupTable [ 0 0 0, 4.0 4000 0 ]
+        numberOfRays 3
+        aperture 0.4
+      }
+      DistanceSensor {
+        translation 0.05 0.11 0.05
+        rotation 0 0 1 1.5708
+        name "ds_left"
+        lookupTable [ 0 0 0, 3.0 3000 0 ]
+      }
+      DistanceSensor {
+        translation 0.05 -0.11 0.05
+        rotation 0 0 1 -1.5708
+        name "ds_right"
+        lookupTable [ 0 0 0, 3.0 3000 0 ]
+      }
+
+      # Optional 360-degree LiDAR Sensor
+      %{ if (fields.hasLidar.value) { }%
+      Lidar {
+        translation 0 0 0.11
+        rotation 0 0 1 0
+        name "lidar"
+        horizontalResolution 360
+        fieldOfView 6.283185
+        numberOfLayers 1
+        minRange 0.12
+        maxRange 8.0
+        defaultFrequency 10
+      }
+      %{ } }%
+
+      # Optional RGB Camera
+      %{ if (fields.hasCamera.value) { }%
+      Camera {
+        translation 0.14 0 0.08
+        rotation 0 0 1 0
+        name "camera"
+        fieldOfView 1.2
+        width 640
+        height 480
+      }
+      %{ } }%
+
+      # Compass & GPS Sensors for Real Odometry
+      Compass {
+        name "compass"
+      }
+      GPS {
+        name "gps"
+      }
+      InertialUnit {
+        name "inertial_unit"
+      }
+    ]
+    boundingObject Box {
+      size IS chassisSize
+    }
+    physics Physics {
+      density -1
+      mass IS chassisMass
+    }
+  }
+}

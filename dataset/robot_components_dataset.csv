@@ -1,0 +1,16 @@
+Component,Cost (INR),Function,Environment
+Ultrasonic Sensor HC-SR04,120,Obstacle Detection,Indoor
+IR Sensor Module,80,Obstacle Detection,Indoor
+DC Motor 12V,250,Movement,All
+Servo Motor SG90,180,Movement,Indoor
+L298N Motor Driver,150,Control,All
+Arduino Uno R3,500,Control,All
+Raspberry Pi 4,3500,Processing,Advanced
+Li-ion Battery Pack,600,Power,All
+Robot Wheels Set,200,Movement,All
+Camera Module,1200,Vision,Outdoor
+GPS Module,900,Navigation,Outdoor
+Bluetooth Module HC-05,250,Communication,All
+WiFi Module ESP8266,300,Communication,All
+Robotic Chassis Kit,800,Structure,All
+Line Follower Sensor,150,Path Tracking,Indoor
